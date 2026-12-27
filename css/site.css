@@ -73,7 +73,7 @@ header { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; align-item
 .nom { display: flex; align-items: center; height: 50px; margin-bottom: 10px; padding: 0 18px; border-radius: 16px; background: rgb(255 255 255 / .11); text-align: left } .nom span { margin-right: 18px } .nom input { flex: 1; width: 100%; height: 100%; border: 0; outline: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; font-size: max(16px, 1em); text-align: right } .nom input::placeholder { color: var(--doux) } .nom:focus-within { box-shadow: inset 0 0 0 2px rgb(125 180 255 / .9) }
 .titre span.rond { visibility: hidden } .paye .titre .rond { display: none }
 /* sur téléphone, à la fin, les cases quittent la feuille : elles sont sur le vrai billet */
-@media (max-aspect-ratio: 9/10) { .champs { transition: margin-top .55s var(--ressort), opacity .25s, visibility 0s } [data-e="5"] .champs { margin-top: calc(var(--hc) * -1); opacity: 0; visibility: hidden } }
+@media (max-aspect-ratio: 9/10) { [data-e="5"] .champs { padding-block: 8px 7px } [data-e="5"] .champs button { min-height: 46px } #commande .titre h2 { font-size: 1.4375rem } #commande:not(.paye) #etat { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } }
 .petit { margin-top: 11px; font-size: .8125rem; color: var(--doux) }
 
 /* le but */
@@ -99,7 +99,6 @@ dialog .haut { position: sticky; z-index: 2; top: 0; display: flex; align-items:
 @media (min-width: 700px) { :root { --m: 20px; --p: 20px } h1 { font-size: clamp(4.5rem, 9.4vw, 10rem) } #e-depart { bottom: calc(var(--bas) + 5vh) } #e-ciel b { font-size: clamp(9rem, 20vw, 20rem) } dialog { inset: 0; margin: auto; height: fit-content; border-radius: 30px; padding-bottom: 22px; transform: translateY(24px) scale(.96); opacity: 0; transition: transform .5s var(--ressort), opacity .25s, display .5s allow-discrete, overlay .5s allow-discrete } dialog[open] { opacity: 1 } dialog .haut::before { display: none } @starting-style { dialog[open] { transform: translateY(24px) scale(.96); opacity: 0 } } }
 @media (min-width: 700px) and (min-aspect-ratio: 9/10) { :root { --m: 28px } header { padding: calc(var(--sh) + 20px) calc(var(--sd) + 28px) 0 calc(var(--sg) + 32px) } #feuille { left: calc(var(--sg) + var(--m)); margin-left: 0; width: 392px } #e-depart .match span { display: inline; margin: 0 .5em } .segments { top: calc(var(--sh) + 20px) } .score { top: calc(var(--sh) + 20px) } #e-but h2 { font-size: min(38vw, 66vh) } }
 /* le nom s'efface devant l'écran géant */
-@media (max-aspect-ratio: 9/10) { .marque { transition: opacity .35s } body:has(#scene[data-e="3"]) .marque:not(:focus-visible) { opacity: 0; pointer-events: none } }
 /* très grand écran */
 @media (min-width: 1600px) and (min-height: 860px) { html { font-size: 118% } #feuille { width: 460px } .btn, .nombre, .nom { min-height: 58px; height: 58px } .btn, .nombre { border-radius: 29px } .nombre { grid-template-columns: 52px 1fr 52px } .nombre button { width: 52px; height: 52px } #e-depart .btn { width: 400px } .segments { width: 520px; margin-left: -260px } }
 /* téléphone couché */
@@ -109,3 +108,4 @@ dialog .haut { position: sticky; z-index: 2; top: 0; display: flex; align-items:
 
 /* signature */
 .signature { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; margin-top: 8px; font-size: .875rem; color: rgb(240 243 255 / .78); text-decoration: none } .signature b { margin-left: .3em; font-weight: 600; color: var(--blanc) } .signature:hover b, .signature a:hover b { text-decoration: underline; text-underline-offset: 3px } dialog p.signature { display: block; text-align: center; margin: 6px 0 0; line-height: 44px } dialog .signature a { color: inherit; text-decoration: none }
+@media (max-aspect-ratio: 9/10) { #commande:not(.paye) .titre { align-items: center; min-height: 44px; margin-bottom: 12px } }
