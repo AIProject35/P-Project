@@ -19,3 +19,32 @@
 - D'abord le téléphone (iPhone), puis l'ordinateur. Fluide : peu d'appels de dessin, résolution qui s'adapte.
 - Matières réelles : Poly Haven et ambientCG (CC0).
 - À la fin, si le site est bon : en faire un skill réutilisable.
+
+## Retour du client sur la première version (à ne jamais oublier)
+« Pas réaliste, pas organisé, l'inspection du billet au début ne sert à rien, les billets ne sont pas beaux, ultra plat, aucune émotion, pas le ressenti du short. »
+- **Ouvrir sur le vertige**, pas sur un billet : la Terre de nuit vue de l'espace, le soleil, puis la chute.
+- **Une seule action par écran**, un seul fil : le billet en bas de l'écran, qui se remplit (bloc, rang, siège, prix).
+- **Contraste** : vrai noir, blanc de projecteur, rouge de fumigène, vert de pelouse. Jamais de voile marron.
+- **Des gens crédibles** : cheveux, vêtements ; tout près, des silhouettes à contre-jour au contour lumineux.
+- **L'émotion du foot** : monter l'escalier et découvrir la pelouse, le tifo, les fumigènes, la clameur. Avec du son.
+- **Le billet est un bel objet imprimé**, il arrive à la fin comme une récompense.
+- Le billet suit le doigt et la souris ; le défilement glisse comme sur la glace (déjà fait, à garder).
+- **De vrais personnages avec de vraies textures** (peau, visage, vêtements photographiés) : « il n'y a rien de réaliste, c'est horrible ». Jamais de mannequins ni de couleurs plates.
+- **Chacun sa tête** : visages, coiffures, corpulences, vêtements différents.
+- **La ville vit** : des voitures qui roulent vraiment (phares, feux rouges), visibles pendant la descente et à l'arrivée.
+- **De vraies couleurs, de vrais effets de lumière (shaders)** : couleurs franches et profondes, reflets, halos de projecteurs, contre-jours, brume traversée par la lumière. Rien de terne.
+
+## Les 12 mots du réalisme (short « Say these 12 words to Claude », @ExpertDev1) : tous obligatoires
+Source : commentaire et sous-titres vus sur la capture du client. À cocher un par un, avec une image avant / après pour chacun.
+1. **Textures** : de vraies photos partout (peau, tissu, béton, herbe, bitume), jamais d'aplat.
+2. **Normal map** : le relief dans la matière (plis, grain du béton, brins d'herbe, mailles).
+3. **Roughness** : chaque matière brille à sa façon (peau, plastique des sièges, métal, sol mouillé).
+4. **Golden hour sun** : une lumière principale chaude et rasante. Chez nous : lever de soleil sur la Terre à l'ouverture, puis les projecteurs du stade.
+5. **Soft shadows** : ombres douces sous les gens, les joueurs, les voitures, le toit.
+6. **Ambient occlusion** : le noir dans les creux (entre les sièges, sous les gradins, sous les bras).
+7. **Subsurface scattering** : la lumière traverse (oreilles et doigts à contre-jour, drapeaux et tifo éclairés par derrière). « Sun glows through the paper flags. »
+8. **Reflections** : « puddles become mirrors » : rues mouillées, flaques, pelouse arrosée, carrosseries.
+9. **Fog** : brume de profondeur, faisceaux visibles, fumigènes.
+10. **Bloom** : halo autour des lampes, des phares, de l'écran.
+11. **Motion blur** : flou de vitesse pendant la chute, sur les voitures et le ballon.
+12. **ACES** : couleurs de cinéma, noirs profonds, blancs qui ne brûlent pas.
