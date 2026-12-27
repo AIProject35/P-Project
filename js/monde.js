@@ -22,8 +22,9 @@ vec3 eclaireS(vec3 p, vec3 n, float s) {
   float g = smoothstep(37., 47., max(abs(p.x), abs(p.y) - 18.5));
   float nuitR = 1. - min(uRouge, 1.) * .62; vec3 c = vec3(1., .962, .89) * 2.75 * nuitR * s * projo(p, n, uCle, .05);
   c += vec3(.78, .88, 1.) * nuitR * (.62 * projo(p, n, vec3(-uCle.x, uCle.y, 38.), .15) + .72 * projo(p, n, vec3(uCle.x, -uCle.y, 38.), .15) + .50 * projo(p, n, vec3(-uCle.xy, 38.), .15) + .42 * (projo(p, n, vec3(0., 65., 38.), .15) + projo(p, n, vec3(0., -65., 38.), .15)));
+  float bal = g * smoothstep(6.8, 11.8, p.z) * step(p.z, 14.4); c *= 1. - .74 * bal; c += vec3(1., .70, .42) * .13 * bal;
   vec3 b = normalize(vec3(-p.x, -p.y * .6, -p.z * .9)); c += vec3(.40, .80, .30) * .20 * g * max(dot(n, b) * .6 + .4, 0.) + vec3(.12, .34, .06) * (1. - g) * max(.35 - n.z * .65, 0.);
-  c += vec3(.115, .145, .235) * (n.z * .5 + .6);
+  c += vec3(.115, .145, .235) * (n.z * .5 + .6) * (1. - .5 * bal);
   c += vec3(1., .40, .12) * .34 * max(dot(n, SOIR) * .8 + .2, 0.) * smoothstep(8., 36., p.z);
   c += vec3(1., .06, .02) * uRouge * (.5 + 1.1 * exp(-dot(p.xy - vec2(0., sign(p.y) * 66.), p.xy - vec2(0., sign(p.y) * 66.)) / 1400.)) * (.6 + .4 * n.z);
   return c * uJour;
@@ -47,7 +48,7 @@ float ombre(vec3 p, vec3 n) { if (uOmbK < .01) return 1.; vec3 q = (uOmbM * vec4
   return mix(1., s / 9., uOmbK * bord); }`;
 export const BRUME = SOIR + /* glsl */`uniform vec3 uOeil;
 vec3 horizon(vec3 d) { float s = max(dot(normalize(d.xy + 1e-5), normalize(SOIR.xy)) * .5 + .5, 0.); s *= s; return mix(vec3(.034, .050, .105), vec3(.36, .185, .215), s * s * .85); }
-vec3 brume(vec3 c, vec3 p) { float d = distance(p, uOeil); return mix(c, horizon(p - uOeil) * .62, (1. - exp(-d / 4200.)) * .92 * exp(-max(p.z, 0.) / 900.)); }`;
+vec3 brume(vec3 c, vec3 p) { float d = distance(p, uOeil); vec3 h = mix(horizon(p - uOeil) * .62, vec3(.040, .052, .104), smoothstep(.02, .34, (uOeil.z - p.z) / d)); return mix(c, h, (1. - exp(-d / 4200.)) * .92 * exp(-max(p.z, 0.) / 900.)); }`;
 
 export const matiere = (vertexShader, fragmentShader, o = {}) => { const { uniforms = {}, ...r } = o; const ca = '#define ca(x) ((x) * (x))\n'; return new T.ShaderMaterial({ vertexShader: ca + vertexShader, fragmentShader: ca + fragmentShader, uniforms: { ...U, ...uniforms }, toneMapped: false, ...r }) };
 

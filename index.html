@@ -78,11 +78,14 @@
           <div class="deux"><button class="btn gris" data-aller="2">Changer</button><button class="btn" data-aller="5" data-besoin data-t="prendre"></button></div>
         </div>
         <form class="volet" id="commande" novalidate>
-          <h2 data-t="titre">C’est ta place.</h2>
-          <p class="ou" id="etat" role="status"></p>
+          <div class="titre">
+            <button type="button" class="rond" data-aller="2" aria-label="Changer de siège"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+            <div><h2 data-t="titre">C’est ta place.</h2><p class="ou" id="etat" role="status"></p></div>
+            <span class="rond" aria-hidden="true"></span>
+          </div>
           <label class="nom"><span>Nom</span><input id="nom" maxlength="26" autocomplete="off" placeholder="Sur le billet" enterkeyhint="done"></label>
           <button class="btn" id="payer"></button>
-          <p class="petit">Démonstration : rien n’est débité.</p>
+          <p class="petit">Démonstration : rien n’est débité.</p>
         </form>
       </div>
     </section>
