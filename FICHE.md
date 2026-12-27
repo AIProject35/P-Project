@@ -33,6 +33,32 @@ Comment je note, pour ne pas me mentir :
 | 19 | Honnêteté (rien de faux) | 9 | Démonstration signalée, distances calculées, licences citées |
 | | **Note générale** | **5,3** | moyenne des 17 notes |
 
+## Notes, tour 2 (27 décembre, après la Terre, l'esplanade, la nouvelle ville, le tifo et le billet redessiné)
+
+Notes d'un juge qui n'a pas travaillé sur le site, à partir des images seulement. Je garde les siennes, elles sont plus basses que les miennes.
+
+| # | Catégorie | Tour 1 | Tour 2 | Ce qui manque pour 8,5 |
+|---|---|---|---|---|
+| 1 | Ouverture | 4,5 | **8,5** | Atteint |
+| 2 | La chute | 4 | 7,5 | Des nuages en relief, une vraie traversée |
+| 3 | Le stade vu d'en haut | 5,5 | 7,5 | Vue plus inclinée sur téléphone, étages séparés, bloc choisi allumé |
+| 4 | Le public | 7,5 | 7 | Poses différentes, têtes levées, cheveux moins plastiques |
+| 5 | Les joueurs | 7 | 5,5 | Du mouvement, un ballon visible, une action |
+| 6 | Matières | 4,5 | 7 | Sol des gradins, dessous de l'écran, toits |
+| 7 | Lumière et couleurs | 4,5 | 8 | Ville moins brune, pelouse qui reste verte au but |
+| 8 | Ombres et creux | 3,5 | 7 | Ombres des joueurs, étage du bas plus sombre |
+| 9 | Reflets, brume, halo, flou | 3,5 | 8 | Faisceaux et fumée plus présents |
+| 10 | Ville, esplanade, voitures | 3 | 7 | Esplanade 8,5, mais la ville vue du ciel se répète |
+| 11 | L'émotion du but | 6 | 7 | Joueurs qui fêtent, texte qui ne cache plus la foule |
+| 12 | Interface | 7 | 8 | Finitions à 320 px et en texte agrandi |
+| 13 | Typographie et placement | 7,5 | 8 | Coupures de ligne |
+| 14 | Le billet final | 5 | 7,5 | Plus grand, plus de face, bords lisses, épaisseur |
+| 15 | Clarté du parcours | 7,5 | **8,5** | Atteint |
+| 16 | Responsive | non vérifié | contrôlé | 8 tailles, texte agrandi, clavier, doigt : aucun débordement, aucune erreur |
+| 17 | Fluidité | non vérifié | non vérifié | Moins d'1 ms de calcul par image, 90 dessins. À tester sur l'iPhone |
+| 18 | Le son | 0 | fait | Vent, foule, tambour, sifflet, clameur. À écouter par le client |
+| | **Note générale** | **5,3** | **7,5** | |
+
 ## Tout ce que je peux améliorer
 
 ### Ouverture et chute

@@ -78,6 +78,8 @@ header { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; align-item
 .score { position: absolute; top: calc(var(--sh) + 66px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 22px; border-radius: 26px; background: #000; font-weight: 600 } .score b { font: 850 2.1rem/1 Archivo, var(--sf); font-stretch: 66%; min-width: .55em } .score i { width: 10px; height: 3px; border-radius: 2px; background: rgb(255 255 255 / .4); margin: 0 -4px }
 #e-but h2 { position: absolute; left: 0; right: 0; bottom: calc(var(--bas) + 5vh); font: 900 clamp(10rem, 62vw, 27rem)/.76 Archivo, var(--sf); font-stretch: 62%; letter-spacing: -.04em; white-space: nowrap }
 
+.pret #e-but h2 { opacity: 0 }                                                                       /* le mot est dans le stade, en 3D ; celui-ci sert aux lecteurs d'écran */
+
 /* fenêtres */
 dialog { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 560px; max-height: calc(100dvh - var(--sh) - 24px); padding: 0 20px calc(var(--sb) + 20px); border: 0; border-radius: 30px 30px 0 0; background: #1a1d27; color: var(--blanc); overflow: hidden auto; overscroll-behavior: contain; transform: translateY(100%); transition: transform .5s var(--ressort), display .5s allow-discrete, overlay .5s allow-discrete }
 dialog[open] { transform: none } @starting-style { dialog[open] { transform: translateY(100%) } } dialog::backdrop { background: rgb(0 0 0 / .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px) }
