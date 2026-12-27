@@ -20,8 +20,8 @@ uniform float uJour, uRouge; uniform vec3 uCle, uOeil;
 float projo(vec3 p, vec3 n, vec3 L, float w) { vec3 d = L - p; float r2 = dot(d, d); return max(dot(n, d) * inversesqrt(r2) * (1. - w) + w, 0.) / (1. + r2 / 3000.); }
 vec3 eclaireS(vec3 p, vec3 n, float s) {
   float g = smoothstep(37., 47., max(abs(p.x), abs(p.y) - 18.5));
-  vec3 c = vec3(1., .962, .89) * 2.75 * s * projo(p, n, uCle, .05);
-  c += vec3(.78, .88, 1.) * (.62 * projo(p, n, vec3(-uCle.x, uCle.y, 38.), .15) + .72 * projo(p, n, vec3(uCle.x, -uCle.y, 38.), .15) + .50 * projo(p, n, vec3(-uCle.xy, 38.), .15) + .42 * (projo(p, n, vec3(0., 65., 38.), .15) + projo(p, n, vec3(0., -65., 38.), .15)));
+  float nuitR = 1. - min(uRouge, 1.) * .62; vec3 c = vec3(1., .962, .89) * 2.75 * nuitR * s * projo(p, n, uCle, .05);
+  c += vec3(.78, .88, 1.) * nuitR * (.62 * projo(p, n, vec3(-uCle.x, uCle.y, 38.), .15) + .72 * projo(p, n, vec3(uCle.x, -uCle.y, 38.), .15) + .50 * projo(p, n, vec3(-uCle.xy, 38.), .15) + .42 * (projo(p, n, vec3(0., 65., 38.), .15) + projo(p, n, vec3(0., -65., 38.), .15)));
   vec3 b = normalize(vec3(-p.x, -p.y * .6, -p.z * .9)); c += vec3(.40, .80, .30) * .20 * g * max(dot(n, b) * .6 + .4, 0.) + vec3(.12, .34, .06) * (1. - g) * max(.35 - n.z * .65, 0.);
   c += vec3(.115, .145, .235) * (n.z * .5 + .6);
   c += vec3(1., .40, .12) * .34 * max(dot(n, SOIR) * .8 + .2, 0.) * smoothstep(8., 36., p.z);
@@ -46,10 +46,10 @@ float ombre(vec3 p, vec3 n) { if (uOmbK < .01) return 1.; vec3 q = (uOmbM * vec4
   for (int i = 0; i < 9; i++) { float r = sqrt((float(i) + .5) / 9.); s += step(z, texture2D(uOmb, q.xy + e * r * w).r); e = mat2(-.7374, .6755, -.6755, -.7374) * e; }
   return mix(1., s / 9., uOmbK * bord); }`;
 export const BRUME = SOIR + /* glsl */`uniform vec3 uOeil;
-vec3 horizon(vec3 d) { float s = max(dot(normalize(d.xy + 1e-5), normalize(SOIR.xy)) * .5 + .5, 0.); s *= s; return mix(vec3(.034, .050, .105), vec3(.50, .215, .135), s * s * .85); }
+vec3 horizon(vec3 d) { float s = max(dot(normalize(d.xy + 1e-5), normalize(SOIR.xy)) * .5 + .5, 0.); s *= s; return mix(vec3(.034, .050, .105), vec3(.36, .185, .215), s * s * .85); }
 vec3 brume(vec3 c, vec3 p) { float d = distance(p, uOeil); return mix(c, horizon(p - uOeil) * .62, (1. - exp(-d / 4200.)) * .92 * exp(-max(p.z, 0.) / 900.)); }`;
 
-export const matiere = (vertexShader, fragmentShader, o = {}) => { const { uniforms = {}, ...r } = o; return new T.ShaderMaterial({ vertexShader, fragmentShader, uniforms: { ...U, ...uniforms }, toneMapped: false, ...r }) };
+export const matiere = (vertexShader, fragmentShader, o = {}) => { const { uniforms = {}, ...r } = o; const ca = '#define ca(x) ((x) * (x))\n'; return new T.ShaderMaterial({ vertexShader: ca + vertexShader, fragmentShader: ca + fragmentShader, uniforms: { ...U, ...uniforms }, toneMapped: false, ...r }) };
 
 // certains navigateurs ignorent l'option « flipY » : on vérifie une fois, sinon on retourne l'image dans une toile
 let retourne; const saitRetourner = () => retourne ??= (async () => { try { const c = document.createElement('canvas'); c.width = 1; c.height = 2; const x = c.getContext('2d'); x.fillStyle = '#f00'; x.fillRect(0, 0, 1, 1); x.fillStyle = '#00f'; x.fillRect(0, 1, 1, 1); const b = await new Promise(r => c.toBlob(r)), i = await createImageBitmap(b, { imageOrientation: 'flipY' }); x.drawImage(i, 0, 0); return x.getImageData(0, 0, 1, 1).data[2] > 128 } catch { return false } })();
@@ -63,14 +63,14 @@ export function creerRendu(canvas) {
   const r = new T.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance', stencil: false }); r.toneMapping = T.NoToneMapping; r.outputColorSpace = T.LinearSRGBColorSpace; r.autoClear = false; r.info.autoReset = false;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(50, 1, .12, 30000); cam.up.set(0, 0, 1); const plein = new T.Mesh(new T.PlaneGeometry(2, 2)), so = new T.Scene(), co = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); plein.frustumCulled = false; so.add(plein);
   const opt = { type: T.HalfFloatType, depthBuffer: false, generateMipmaps: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter }; let base, B = [], W = 0, H = 0, q = 1;
-  const V = 'varying vec2 v; void main() { v = uv; gl_Position = vec4(position.xy, 0., 1.); }', mk = (f, u) => new T.ShaderMaterial({ vertexShader: V, fragmentShader: 'varying vec2 v;' + f, uniforms: u, depthTest: false, depthWrite: false, toneMapped: false });
+  const V = 'varying vec2 v; void main() { v = uv; gl_Position = vec4(position.xy, 0., 1.); }', mk = (f, u) => new T.ShaderMaterial({ vertexShader: V, fragmentShader: '#define ca(x) ((x) * (x))\nvarying vec2 v;' + f, uniforms: u, depthTest: false, depthWrite: false, toneMapped: false });
   const bas = mk(`uniform sampler2D t; uniform vec2 p; uniform float s; void main() { vec3 c = texture2D(t, v).rgb * 4.; c += texture2D(t, v + p * vec2(1.,1.)).rgb + texture2D(t, v + p * vec2(-1.,1.)).rgb + texture2D(t, v + p * vec2(1.,-1.)).rgb + texture2D(t, v - p).rgb; c /= 8.; if (s > 0.) { c = min(c, vec3(24.)); float l = max(c.r, max(c.g, c.b)); c *= smoothstep(s, s * 2.6, l); } gl_FragColor = vec4(c, 1.); }`, { t: { value: null }, p: { value: new T.Vector2() }, s: { value: 0 } });
   const haut = mk(`uniform sampler2D t, b; uniform vec2 p; uniform float k; void main() { vec3 c = texture2D(t, v + p * vec2(-1.,0.)).rgb * 2. + texture2D(t, v + p * vec2(1.,0.)).rgb * 2. + texture2D(t, v + p * vec2(0.,1.)).rgb * 2. + texture2D(t, v + p * vec2(0.,-1.)).rgb * 2. + texture2D(t, v + p).rgb + texture2D(t, v - p).rgb + texture2D(t, v + p * vec2(1.,-1.)).rgb + texture2D(t, v + p * vec2(-1.,1.)).rgb; gl_FragColor = vec4(texture2D(b, v).rgb + c / 12. * k, 1.); }`, { t: { value: null }, b: { value: null }, p: { value: new T.Vector2() }, k: { value: .9 } });
   const F = { t: { value: null }, b: { value: null }, uFuite: { value: 0 }, uHalo: { value: .5 }, uExpo: { value: 1 }, uT: U.uT, uVoile: { value: new T.Vector4(.5, .42, .5, 0) }, uTeinte: { value: new T.Vector4(0, 0, 0, 0) }, uAsp: { value: 1 }, uPoint: { value: new T.Vector2(.5, .5) } };
   const fin = mk(`uniform sampler2D t, b; uniform float uFuite, uHalo, uExpo, uT, uAsp; uniform vec4 uVoile, uTeinte; uniform vec2 uPoint;
     float h(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
     vec3 aces(vec3 x) { x = mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777) * x; x = (x * (x + .0245786) - .000090537) / (x * (.983729 * x + .4329510) + .238081); return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602) * x, 0., 1.); }
-    void main() { vec3 c; if (uFuite > .002) { c = vec3(0.); float s = 0., j = h(v * 917. + fract(uT)); for (int i = 0; i < 14; i++) { float k = (float(i) + j) / 14.; float w = 1. - k * .6; c += min(texture2D(t, uPoint + (v - uPoint) * (1. - uFuite * k)).rgb, vec3(30.)) * w; s += w; } c /= s; } else c = texture2D(t, v).rgb;
+    void main() { vec3 c; if (uFuite > .002) { c = vec3(0.); float s = 0., j = h(v * 917. + fract(uT)); for (int i = 0; i < 14; i++) { float k = (float(i) + j) / 14.; float w = 1. - k * .6; vec3 g = texture2D(t, uPoint + (v - uPoint) * (1. - uFuite * k)).rgb; c += (g.r >= 0. && g.g >= 0. && g.b >= 0. ? min(g, vec3(30.)) : vec3(.05)) * w; s += w; } c /= s; } else c = texture2D(t, v).rgb;
       c += texture2D(b, v).rgb * uHalo * (1. + uFuite * 1.5); c = mix(c, uVoile.rgb, uVoile.a); c *= uExpo; vec2 q = (v - .5) * vec2(min(uAsp, 1.), min(1. / uAsp, 1.)) * 1.55; c *= 1. - .34 * smoothstep(.35, 1.3, length(q)); c = aces(c * 1.22); c = pow(c, vec3(1. / 2.2)); float l = dot(c, vec3(.2126, .7152, .0722)); c = mix(vec3(l), c, 1.12); c = clamp(mix(c, c * c * (3. - 2. * c), .30), 0., 1.); c = mix(c, uTeinte.rgb, uTeinte.a); c += (h(v * 811. + fract(uT * 1.7)) - .5) * .020; gl_FragColor = vec4(c, 1.); }`, F);
   const passe = (m, cible) => { plein.material = m; r.setRenderTarget(cible); r.render(so, co) };
   function taille(w, h, d) {

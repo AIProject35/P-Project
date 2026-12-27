@@ -35,6 +35,7 @@
 - Le billet suit le doigt et la souris ; le défilement glisse comme sur la glace (déjà fait, à garder).
 - **De vrais personnages avec de vraies textures** (peau, visage, vêtements photographiés) : « il n'y a rien de réaliste, c'est horrible ». Jamais de mannequins ni de couleurs plates.
 - **Chacun sa tête** : visages, coiffures, corpulences, vêtements différents.
+- **Pas d'allée ni de couloir d'immeubles** : « stupide, pas bien organisé, pas beau ». Devant le stade, une grande esplanade ouverte avec un bassin miroir. Autour, une vraie ville bien rangée : rues droites, îlots alignés à cour intérieure, immeubles du même style, squares plantés.
 - **La ville vit** : des voitures qui roulent vraiment (phares, feux rouges), visibles pendant la descente et à l'arrivée.
 - **De vraies couleurs, de vrais effets de lumière (shaders)** : couleurs franches et profondes, reflets, halos de projecteurs, contre-jours, brume traversée par la lumière. Rien de terne.
 - **Interface style Apple, parfaite et responsive** : police système (SF sur iPhone), verre dépoli flottant, feuille en bas de l'écran, grandes marges, coins concentriques, ressorts, cibles d'au moins 44 px, zones sûres de l'iPhone. Jamais de logo ni de marque Apple. À contrôler à 320, 360, 390, 430 px, en paysage, sur tablette et sur ordinateur.
