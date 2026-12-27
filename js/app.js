@@ -170,7 +170,7 @@ const garde = lireMemoire('choix'); if (garde && Stade.blocs.has(garde.n)) { blo
 (async () => {
   try {
     const M = creerRendu(toile), noms = { beton: { brut: 1 }, herbe: { aniso: 8 }, 'herbe-n': { brut: 1 }, 'foule-m': { brut: 1 }, 'foule-l': { brut: 1 }, tissu: { brut: 1 }, ciel: { net: 1 }, sol: { aniso: 4 }, parvis: { aniso: 4 }, 'facade-a': {}, 'facade-b': {} };
-    const [im] = await Promise.all([Promise.all(Object.entries(noms).map(([n, o]) => image(n + '.webp', o))), document.fonts.load('860 expanded 40px Archivo'), document.fonts.load('640 expanded 40px Archivo')]), tex = {}; Object.keys(noms).forEach((n, i) => tex[n.replace(/-(.)/, (_, c) => c.toUpperCase())] = im[i]);
+    const [im] = await Promise.all([Promise.all(Object.entries(noms).map(([n, o]) => image(n + '.webp', o))), document.fonts.load('860 expanded 40px Archivo').catch(() => 0), document.fonts.load('640 expanded 40px Archivo').catch(() => 0)]), tex = {}; Object.keys(noms).forEach((n, i) => tex[n.replace(/-(.)/, (_, c) => c.toUpperCase())] = im[i]);
     const C = cuvette(M.scene, tex), [F, V, J] = await Promise.all([foule(M.scene, tex, C.places), ville(M.scene, tex), match(M.scene, C)]), X = fete(M.scene, V.bruit), B = creerBillets(M, tex.tissu); monde = { M, C, F, V, J, X, B }; taille();
     M.camTV.position.set(47, 0, 25); M.camTV.lookAt(0, 0, 0); M.direct(); C.direct.value = M.tv.texture; C.ouvert.value = 1; C.px.value = V.px.value = 420; V.voile.visible = false; C.cube.visible = false; X.maj(0); F.autour({ x: 52, y: 0, z: 5 }, 3, 7); photoDepart = M.photo(1020, 800, new T.Vector3(-150, -330, 190), new T.Vector3(0, 0, 10), 38); V.voile.visible = true; X.maj(-1); F.autour(null);
     /* tout préparer d'avance : aucun à-coup la première fois qu'un élément apparaît */
