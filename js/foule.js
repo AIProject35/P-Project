@@ -14,7 +14,7 @@ vec3 echarpe(vec3 c, float camp) { vec3 a = camp > 1.5 ? vec3(.018) : vec3(.60, 
 
 // peau, tissu, cheveux : relief tiré de la photo, lumière qui traverse la peau, contour à contre-jour
 export const PEAU = /* glsl */`float chair(vec3 c) { float r = c.r / max(c.g, .002), b = c.g / max(c.b, .002); return smoothstep(1.25, 1.6, r) * smoothstep(3.6, 2.6, r) * smoothstep(1.05, 1.3, b) * smoothstep(.012, .04, c.r); }
-vec3 personne(vec3 p, vec3 n0, vec3 c, float ao, float cu, float ru, float h) { vec3 v = normalize(uOeil - p); if (!(abs(dot(n0, n0) - 1.) < .1)) n0 = v; vec3 n = bosse(p, n0, sqrt(max(h, 0.)), .010); float s = ombre(p, n0), a = ao * ao * 1.0 + .16; vec3 l = eclaireS(p, n, s) * a; vec3 lp = normalize(uCle - p); float ndl = dot(n0, lp), nv = clamp(dot(n, v), 0., 1.);
+vec3 personne(vec3 p, vec3 n0, vec3 c, float ao, float cu, float ru, float h) { vec3 v = normalize(uOeil - p); if (!(abs(dot(n0, n0) - 1.) < .1)) n0 = v; vec3 n = bosse(p, n0, sqrt(max(h, 0.)), .010); float s = ombre(p, n0), a = ao * ao * 1.0 + .16; a = mix(a, max(a, .62), cu * .7); vec3 l = eclaireS(p, n, s) * a; vec3 lp = normalize(uCle - p); float ndl = dot(n0, lp), nv = clamp(dot(n, v), 0., 1.);
   l += vec3(.62, .13, .055) * cu * s * smoothstep(-.35, .05, ndl) * smoothstep(.45, .02, ndl) * a * uJour; l += vec3(1., .22, .09) * cu * pow(max(dot(-v, lp), 0.), 4.) * pow(1. - nv, 1.5) * 1.3 * uJour;
   vec3 o = c * l; o += min(eclat(p, n, v, mix(ru, .52, cu), s) * mix(.10, .17, cu) * a, vec3(.55)); float dos = ca(max(dot(-v, lp) * .5 + .5, 0.)), fr = pow(1. - nv, 3.5); o += (vec3(1., .96, .90) * .85 * dos * s + vec3(.10, .14, .24)) * fr * (.25 + c * 2.2) * (ao * .8 + .2) * uJour; return min(o, vec3(5.)); }`;
 
