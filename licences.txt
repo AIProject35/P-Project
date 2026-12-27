@@ -35,3 +35,5 @@ Virage, éléments fournis par d'autres
    Cartes de la Terre : Solar System Scope (solarsystemscope.com/textures), CC BY 4.0, d'après la NASA ; réduites.
 4. three.js, licence MIT, © 2010-2026 three.js authors.
 5. Polices Archivo et Inter : SIL Open Font License 1.1 (fonts/OFL.txt).
+6. Sons courts (assets/sons) : fabriqués avec earshot, licence MIT, © 2026 Leon Lin (https://github.com/Leonxlnx/earshot),
+   d'après des enregistrements du domaine public.

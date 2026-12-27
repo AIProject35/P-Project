@@ -20,7 +20,7 @@ export function glace({ SEG, DUREE, calme, reveil }) {
     const k = (y - s.y) / s.l, av = sens > 0 ? k > .035 || v > .15 : k > .965 && v > -.15, n = av ? s.b : s.a, reste = av ? 1 - k : k; planifier(halte(n), DUREE[s.a] * (av ? 1 : .8) * Math.max(.3, reste ** .65), v);
   }
   const api = {
-    taille: h => { const p = page(); vh = h; reel = page(); if (Math.abs(p - reel) > .001 && !tenu) { scrollTo(0, y * vh); reel = page() } }, debut: () => { y = clamp(page(), 0, fin); reel = page() }, get vitesse() { return v }, get glisse() { return !!plan }, get y() { return y },
+    taille: h => { const p = page(); /* un saut de page arrivé juste avant un changement de taille compte aussi */ if (!mode && !plan && !tenu && Math.abs(p - reel) > .002) y = clamp(p, 0, fin); vh = h; reel = page(); if (Math.abs(p - reel) > .001 && !tenu) { scrollTo(0, y * vh); reel = page() } }, debut: () => { y = clamp(page(), 0, fin); reel = page() }, get vitesse() { return v }, get glisse() { return !!plan }, get y() { return y },
     aller(i) { const d = Math.abs(halte(i) - y); if (calme) { y = halte(i); scrollTo(0, y * vh); reel = page(); return reveil() } planifier(halte(i), clamp(d * 1.02, 1.05, 6), 0); if (plan) plan.voulu = 1 },
     pas(t, dt) {
       const p = page(), d = p - reel, y0 = y; reel = p; if (d) bouge = t;
