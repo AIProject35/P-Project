@@ -34,7 +34,7 @@ export const Stade = (() => {
   };
   const meilleur = (n, q) => {                                             // les plus centrées, vers le milieu de la hauteur
     const b = blocs.get(n), cible = b.haut ? 11 : 14; let top = null, note = 1e9;
-    b.rangs.forEach((m, k) => { for (let s = 1; s <= m; s++) { if (!libre(n, k + 1, s) || libre(n, k + 1, s - 1) && s > 1 && !(Math.abs(s - m / 2) < q)) continue; const g = groupe(n, k + 1, s, q); if (g.length < q) continue; const c = g.reduce((x, y) => x + y.s, 0) / q, v = Math.abs(c - (m + 1) / 2) + Math.abs(k + 1 - cible) * 1.2; if (v < note) { note = v; top = g } } }); return top || [];
+    b.rangs.forEach((m, k) => { for (let s = 1; s <= m; s++) { if (!libre(n, k + 1, s) || libre(n, k + 1, s - 1) && s > 1 && !(Math.abs(s - m / 2) < q)) continue; const g = groupe(n, k + 1, s, q); if (g.length < q) continue; const c = g.reduce((x, y) => x + y.s, 0) / q, dev = k ? g.reduce((x, y) => { const s0 = Math.round(y.s - (m - b.rangs[k - 1]) / 2); return x + [s0, y.s > c ? s0 + 1 : s0 - 1].filter(z => !libre(n, k, z)).length }, 0) : 4, v = Math.abs(c - (m + 1) / 2) * .9 + Math.abs(k + 1 - cible) * 1.4 + dev * 2.2; if (v < note) { note = v; top = g } } }); return top || [];
   };
   const normale = (c, s) => c.length === 2 ? (a => [Math.cos(a), Math.sin(a)])(COIN[c][0] + s * PI / 2) : { E: [1, 0], W: [-1, 0], N: [0, 1], S: [0, -1] }[c];
   // Tous les sièges à plat, pour la 3D : x, y, z du sol, angle vers le terrain

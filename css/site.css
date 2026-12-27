@@ -110,3 +110,5 @@ dialog .haut { position: sticky; z-index: 2; top: 0; display: flex; align-items:
 /* signature */
 .signature { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; margin-top: 8px; font-size: .875rem; color: rgb(240 243 255 / .78); text-decoration: none } .signature b { margin-left: .3em; font-weight: 600; color: var(--blanc) } .signature:hover b, .signature a:hover b { text-decoration: underline; text-underline-offset: 3px } dialog p.signature { display: block; text-align: center; margin: 6px 0 0; line-height: 44px } dialog .signature a { color: inherit; text-decoration: none }
 @media (max-aspect-ratio: 9/10) { #commande:not(.paye) .titre { align-items: center; min-height: 44px; margin-bottom: 12px } }
+/* après l'achat : garder le billet d'abord, recommencer ensuite */
+.paye .fin { display: grid; grid-template-columns: 1fr 1.45fr; gap: 10px } .paye .fin .btn { padding: 0 8px } .paye #payer { background: rgb(255 255 255 / .13); color: var(--blanc) } @media (hover: hover) { .paye #payer:hover { background: rgb(255 255 255 / .22) } }
