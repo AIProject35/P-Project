@@ -49,7 +49,7 @@ float ombre(vec3 p, vec3 n) { if (uOmbK < .01) return 1.; vec3 q = (uOmbM * vec4
 export const BRUME = SOIR + /* glsl */`uniform vec3 uOeil;
 vec3 horizon(vec3 d) { float s = max(dot(normalize(d.xy + 1e-5), normalize(SOIR.xy)) * .5 + .5, 0.); s *= s; return mix(vec3(.034, .050, .105), vec3(.36, .185, .215), s * s * .85); }
 /* la couleur du sol perdu au loin, k = distance ; la lueur du couchant y avale l'horizon */
-vec3 lointain(vec3 v, float b, float k) { float s = max(dot(normalize(v.xy + 1e-5), normalize(SOIR.xy)) * .5 + .5, 0.); s *= s; return mix(horizon(v) * mix(vec3(.46, .52, .66), vec3(.94), exp(-max(b, 0.) * 48.) * k), vec3(.030, .046, .108), smoothstep(.0, .22, b)) + mix(vec3(.030, .036, .075), vec3(1.08, .40, .125), s * s) * exp(-max(b, 0.) * 25.) * k; }
+vec3 lointain(vec3 v, float b, float k) { float s = max(dot(normalize(v.xy + 1e-5), normalize(SOIR.xy)) * .5 + .5, 0.); s *= s; return mix(horizon(v) * mix(vec3(.46, .52, .66), vec3(.94), exp(-max(b, 0.) * 24.) * k), vec3(.030, .046, .108), smoothstep(.0, .22, b)) + mix(vec3(.030, .036, .075), vec3(1.08, .40, .125), s * s) * exp(-max(b, 0.) * 25.) * k; }
 vec3 brume(vec3 c, vec3 p) { float d = distance(p, uOeil); vec3 h = lointain(p - uOeil, (uOeil.z - p.z) / d, smoothstep(900., 5600., d)); return mix(c, h, (1. - exp(-pow(d / 4300., 1.4))) * .96 * exp(-max(p.z, 0.) / 900.)); }`;
 
 export const matiere = (vertexShader, fragmentShader, o = {}) => { const { uniforms = {}, ...r } = o; const ca = '#define ca(x) ((x) * (x))\n'; return new T.ShaderMaterial({ vertexShader: ca + vertexShader, fragmentShader: ca + fragmentShader, uniforms: { ...U, ...uniforms }, toneMapped: false, ...r }) };

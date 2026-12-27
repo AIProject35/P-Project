@@ -22,7 +22,12 @@ compose('assis11', 'assis3', 'attente', [[1, 'y', -.17, .02], [4, 'z', -.35, .10
   /* après le but : mains sur la tête, ou à genoux */
   compose('depit', 'attente', 'debout', [[4, 'y', .32, .05], [7, 'y', -.45, .02], [8, 'y', -1.35, .03], [8, 'z', -.45, .02], [14, 'y', -.45, .02], [15, 'y', -1.35, .03], [15, 'z', .45, .02]]);
   compose('genou', 'attente', 'attente', [[1, 'y', .20, .03], [4, 'y', .50, .05], [21, 'y', 1.42, 0], [25, 'y', 1.42, 0]]);
-  const PUBLIC = ['assis1', 'assis2', 'assis3', 'assisbravo', 'bravo', 'debout', 'joie1', 'joie2', 'joie3', 'joie4', 'joie5', 'marche', 'assis4', 'assis5', 'assis6', 'assis7', 'assis8', 'assis9', 'assis10', 'assis11'], JEU = ['attente', 'marche', 'trot', 'course', 'tir', 'plongeon', 'joie1', 'joie2', 'joie3', 'joie4', 'joie5', 'bravo', 'vol', 'depit', 'genou'];
+  /* la joie, bras bien levés : deux poings au ciel, un poing qui frappe l'air, bras ouverts ; la glissade du buteur sur les genoux */
+  compose('hourra', 'joie4', 'debout', [[7, 'x', 2.55, .16], [14, 'x', -2.55, .16], [8, 'x', .30, .12], [15, 'x', -.30, .12], [4, 'y', -.16, .05]]);
+  compose('poing', 'joie5', 'debout', [[7, 'x', 2.70, .30], [8, 'x', .55, .35], [14, 'x', -.70, .12], [15, 'x', -1.10, .2], [4, 'y', -.12, .05]]);
+  compose('ouvert', 'joie3', 'debout', [[7, 'x', 2.05, .14], [14, 'x', -2.05, .14], [8, 'x', .12, .08], [15, 'x', -.12, .08], [4, 'y', -.18, .05]]);
+  compose('glisse', 'attente', 'attente', [[1, 'y', -.10, .02], [4, 'y', -.26, .04], [21, 'y', 1.42, 0], [25, 'y', 1.42, 0], [7, 'x', 2.20, .08], [14, 'x', -2.20, .08]]);
+  const PUBLIC = ['assis1', 'assis2', 'assis3', 'assisbravo', 'bravo', 'debout', 'joie1', 'joie2', 'joie3', 'joie4', 'joie5', 'marche', 'assis4', 'assis5', 'assis6', 'assis7', 'assis8', 'assis9', 'assis10', 'assis11', 'hourra', 'poing', 'ouvert'], JEU = ['attente', 'marche', 'trot', 'course', 'tir', 'plongeon', 'joie1', 'joie2', 'joie3', 'joie4', 'joie5', 'bravo', 'vol', 'depit', 'genou', 'hourra', 'poing', 'ouvert', 'glisse'];
   let nb = 0; const gens = d.gens.map((g, i) => { const base = {}; for (const c of g.joueur ? JEU : PUBLIC) base[c] = nb++; return { ...g, i, base } });
   const L = NO * 3 * 2, H = Math.ceil(nb / 2) * NI, D = new Float32Array(L * H * 4), rep = new Float32Array(NO * 12), ri = new Float32Array(NO * 12), loc = new Float32Array(NO * 12), G = new Float32Array(NO * 12), t = new Float32Array(12), S = new Float32Array(12);
   for (const g of gens) { const R = new Float32Array(bin, g.rep, NO * 7); for (let b = 0; b < NO; b++) { m4(...R.subarray(b * 7, b * 7 + 7), rep, b * 12); inv(rep, b * 12, ri, b * 12) } for (let b = 0; b < NO; b++) if (d.parent[b] >= 0) mul(ri, d.parent[b] * 12, rep, b * 12, loc, b * 12);
