@@ -7,21 +7,47 @@ export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lisse = t
 export const mobile = matchMedia('(max-width: 760px), (max-aspect-ratio: 9/10)').matches, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // uniformes partagés par toutes les matières
-export const U = { uT: { value: 0 }, uJour: { value: 1 }, uB: { value: new Float32Array(48).fill(1) }, uJoie: { value: 0 }, uOeil: { value: new T.Vector3() }, uCentre: { value: new T.Vector3(0, 0, 1e5) }, uRayon: { value: 0 }, uBrume: { value: new T.Color(.075, .058, .085) }, uRouge: { value: 0 } };
+export const U = { uT: { value: 0 }, uJour: { value: 1 }, uB: { value: new Float32Array(48).fill(1) }, uJoie: { value: 0 }, uOeil: { value: new T.Vector3() }, uCentre: { value: new T.Vector3(0, 0, 1e5) }, uRayon: { value: 0 }, uRouge: { value: 0 }, uCle: { value: new T.Vector3(-46, -30, 38) }, uOmb: { value: null }, uOmbM: { value: new T.Matrix4() }, uOmbK: { value: 0 }, uOmbL: { value: new T.Vector2(.02, 140) } };
 
-export const LUM = /* glsl */`
-uniform float uJour, uRouge;
-float projo(vec3 p, vec3 n, vec3 L) { vec3 d = L - p; float r2 = dot(d, d); d *= inversesqrt(r2); return max(dot(n, d) * .82 + .18, 0.) / (1. + r2 / 3000.); }
-vec3 eclaire(vec3 p, vec3 n) {
+// heure bleue : la braise du couchant vient de l'ouest ; le projecteur principal (uCle) est choisi à contre-jour du spectateur
+const SOIR = /* glsl */`
+const vec3 SOIR = vec3(-.862, .421, .281);
+float hb(vec2 i) { return fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5453); }
+float bruit(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hb(i), hb(i + vec2(1., 0.)), f.x), mix(hb(i + vec2(0., 1.)), hb(i + 1.), f.x), f.y); }
+float nuage(vec2 p) { return bruit(p) * .53 + bruit(p * 2.1 + 7.) * .30 + bruit(p * 4.3 + 3.) * .17; }`;
+export const LUM = SOIR + /* glsl */`
+uniform float uJour, uRouge; uniform vec3 uCle, uOeil;
+float projo(vec3 p, vec3 n, vec3 L, float w) { vec3 d = L - p; float r2 = dot(d, d); return max(dot(n, d) * inversesqrt(r2) * (1. - w) + w, 0.) / (1. + r2 / 3000.); }
+vec3 eclaireS(vec3 p, vec3 n, float s) {
   float g = smoothstep(37., 47., max(abs(p.x), abs(p.y) - 18.5));
-  float k = projo(p, n, vec3(46., -30., 38.)) + projo(p, n, vec3(46., 30., 38.)) + projo(p, n, vec3(-46., -30., 38.)) + projo(p, n, vec3(-46., 30., 38.)) + .7 * (projo(p, n, vec3(0., 65., 38.)) + projo(p, n, vec3(0., -65., 38.)));
-  vec3 c = vec3(1., .975, .93) * k * mix(.74, .66, g);
-  vec3 b = normalize(vec3(-p.x, -p.y * .6, -p.z * .9)); c += vec3(.62, .80, .50) * .16 * g * max(dot(n, b) * .6 + .4, 0.);
-  c += vec3(.10, .11, .17) * (n.z * .4 + .6);
-  c += vec3(1., .08, .03) * uRouge * (.35 + .65 * exp(-dot(p.xy - vec2(0., sign(p.y) * 66.), p.xy - vec2(0., sign(p.y) * 66.)) / 1400.));
+  vec3 c = vec3(1., .962, .89) * 2.75 * s * projo(p, n, uCle, .05);
+  c += vec3(.78, .88, 1.) * (.62 * projo(p, n, vec3(-uCle.x, uCle.y, 38.), .15) + .72 * projo(p, n, vec3(uCle.x, -uCle.y, 38.), .15) + .50 * projo(p, n, vec3(-uCle.xy, 38.), .15) + .42 * (projo(p, n, vec3(0., 65., 38.), .15) + projo(p, n, vec3(0., -65., 38.), .15)));
+  vec3 b = normalize(vec3(-p.x, -p.y * .6, -p.z * .9)); c += vec3(.40, .80, .30) * .20 * g * max(dot(n, b) * .6 + .4, 0.) + vec3(.12, .34, .06) * (1. - g) * max(.35 - n.z * .65, 0.);
+  c += vec3(.115, .145, .235) * (n.z * .5 + .6);
+  c += vec3(1., .40, .12) * .34 * max(dot(n, SOIR) * .8 + .2, 0.) * smoothstep(8., 36., p.z);
+  c += vec3(1., .06, .02) * uRouge * (.5 + 1.1 * exp(-dot(p.xy - vec2(0., sign(p.y) * 66.), p.xy - vec2(0., sign(p.y) * 66.)) / 1400.)) * (.6 + .4 * n.z);
   return c * uJour;
-}`;
-export const BRUME = /* glsl */`uniform vec3 uBrume, uOeil; vec3 brume(vec3 c, vec3 p) { float d = distance(p, uOeil); return mix(c, uBrume, (1. - exp(-d / 3400.)) * .9 * exp(-max(p.z, 0.) / 900.)); }`;
+}
+vec3 eclaire(vec3 p, vec3 n) { return eclaireS(p, n, 1.); }
+// reflet d'une source : large sur une matière mate, serré sur une matière lisse
+float pic(vec3 n, vec3 v, vec3 l, float a) { vec3 h = normalize(v + l); float q = max(dot(n, h), 0.), d = q * q * (a * a - 1.) + 1.; return a * a / (12.57 * d * d) * smoothstep(0., .2, dot(n, l)); }
+vec3 eclat(vec3 p, vec3 n, vec3 v, float ru, float s) { float a = ru * ru, k = 0.; vec3 d = uCle - p; k += 1.35 * s * pic(n, v, normalize(d), a); d = vec3(uCle.x, -uCle.y, 38.) - p; k += .8 * pic(n, v, normalize(d), a); d = vec3(-uCle.x, uCle.y, 38.) - p; k += .5 * pic(n, v, normalize(d), a); d = vec3(-uCle.xy, 38.) - p; k += .5 * pic(n, v, normalize(d), a); return (vec3(1., .97, .93) * k + vec3(1., .10, .04) * uRouge * .3 * pic(n, v, normalize(vec3(0., sign(p.y) * 66., 14.) - p), max(a, .1))) * uJour; }
+// l'air du stade : plus c'est loin, plus c'est pâle
+vec3 air(vec3 c, vec3 p) { float d = distance(p, uOeil) * min(1., 46. / max(uOeil.z, 1.)), k = (1. - exp(-d / 560.)) * .92; return mix(c, (vec3(.105, .135, .20) * (.75 + .5 * smoothstep(0., 30., p.z)) + vec3(.55, .03, .015) * uRouge) * uJour, k); }`;
+// vraies ombres du projecteur principal : nettes au contact, plus douces en s'éloignant
+export const OMBRE = /* glsl */`
+// relief tiré de la matière elle-même
+vec3 bosse(vec3 p, vec3 n, float h, float k) { vec3 x = dFdx(p), y = dFdy(p), a = cross(y, n), b = cross(n, x); float d = dot(x, a); vec3 g = sign(d) * (dFdx(h) * a + dFdy(h) * b); return normalize(abs(d) * n - k * g + n * 1e-9); }
+uniform highp sampler2D uOmb; uniform mat4 uOmbM; uniform float uOmbK; uniform vec2 uOmbL;
+float ombre(vec3 p, vec3 n) { if (uOmbK < .01) return 1.; vec3 q = (uOmbM * vec4(p + n * .035, 1.)).xyz; vec2 b = min(q.xy, 1. - q.xy); float bord = smoothstep(.0, .04, min(b.x, b.y)); if (bord <= 0. || q.z > 1.) return 1.;
+  float t = 6.2832 * fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453), z = q.z - .05 / uOmbL.y, m = 0., nb = 0.; vec2 e = vec2(cos(t), sin(t));
+  for (int i = 0; i < 6; i++) { float r = sqrt((float(i) + .5) / 6.); vec2 o = e * r * .42 * uOmbL.x; e = mat2(-.7374, .6755, -.6755, -.7374) * e; float d = texture2D(uOmb, q.xy + o).r; if (d < z) { m += d; nb += 1.; } }
+  if (nb < .5) return 1.; float w = clamp((z - m / nb) * uOmbL.y * .055, .018, .34) * uOmbL.x, s = 0.;
+  for (int i = 0; i < 9; i++) { float r = sqrt((float(i) + .5) / 9.); s += step(z, texture2D(uOmb, q.xy + e * r * w).r); e = mat2(-.7374, .6755, -.6755, -.7374) * e; }
+  return mix(1., s / 9., uOmbK * bord); }`;
+export const BRUME = SOIR + /* glsl */`uniform vec3 uOeil;
+vec3 horizon(vec3 d) { float s = max(dot(normalize(d.xy + 1e-5), normalize(SOIR.xy)) * .5 + .5, 0.); s *= s; return mix(vec3(.030, .042, .085), vec3(.62, .235, .085), s * s * .85); }
+vec3 brume(vec3 c, vec3 p) { float d = distance(p, uOeil); return mix(c, horizon(p - uOeil) * .62, (1. - exp(-d / 4200.)) * .92 * exp(-max(p.z, 0.) / 900.)); }`;
 
 export const matiere = (vertexShader, fragmentShader, o = {}) => { const { uniforms = {}, ...r } = o; return new T.ShaderMaterial({ vertexShader, fragmentShader, uniforms: { ...U, ...uniforms }, toneMapped: false, ...r }) };
 
@@ -45,7 +71,7 @@ export function creerRendu(canvas) {
     float h(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
     vec3 aces(vec3 x) { x = mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777) * x; x = (x * (x + .0245786) - .000090537) / (x * (.983729 * x + .4329510) + .238081); return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602) * x, 0., 1.); }
     void main() { vec3 c; if (uFuite > .002) { c = vec3(0.); float s = 0., j = h(v * 917. + fract(uT)); for (int i = 0; i < 14; i++) { float k = (float(i) + j) / 14.; float w = 1. - k * .6; c += min(texture2D(t, uPoint + (v - uPoint) * (1. - uFuite * k)).rgb, vec3(30.)) * w; s += w; } c /= s; } else c = texture2D(t, v).rgb;
-      c += texture2D(b, v).rgb * uHalo * (1. + uFuite * 1.5); c = mix(c, uVoile.rgb, uVoile.a); c *= uExpo; vec2 q = (v - .5) * vec2(min(uAsp, 1.), min(1. / uAsp, 1.)) * 1.55; c *= 1. - .42 * smoothstep(.25, 1.25, length(q)); c = aces(c * 1.18); c = pow(c, vec3(1. / 2.2)); c = mix(c, uTeinte.rgb, uTeinte.a); c += (h(v * 811. + fract(uT * 1.7)) - .5) * .026; gl_FragColor = vec4(c, 1.); }`, F);
+      c += texture2D(b, v).rgb * uHalo * (1. + uFuite * 1.5); c = mix(c, uVoile.rgb, uVoile.a); c *= uExpo; vec2 q = (v - .5) * vec2(min(uAsp, 1.), min(1. / uAsp, 1.)) * 1.55; c *= 1. - .34 * smoothstep(.35, 1.3, length(q)); c = aces(c * 1.22); c = pow(c, vec3(1. / 2.2)); float l = dot(c, vec3(.2126, .7152, .0722)); c = mix(vec3(l), c, 1.12); c = clamp(mix(c, c * c * (3. - 2. * c), .30), 0., 1.); c = mix(c, uTeinte.rgb, uTeinte.a); c += (h(v * 811. + fract(uT * 1.7)) - .5) * .020; gl_FragColor = vec4(c, 1.); }`, F);
   const passe = (m, cible) => { plein.material = m; r.setRenderTarget(cible); r.render(so, co) };
   function taille(w, h, d) {
     W = Math.max(2, Math.round(w * d)); H = Math.max(2, Math.round(h * d)); r.setPixelRatio(1); r.setSize(W, H, false); base?.dispose(); B.forEach(x => { x.monte?.dispose(); x.dispose() }); base = new T.WebGLRenderTarget(W, H, { ...opt, depthBuffer: true, samples: 4 }); B = []; let a = W >> 1, b = H >> 1; for (let i = 0; i < 6 && a > 6 && b > 6; i++) { B.push(new T.WebGLRenderTarget(a, b, opt)); a >>= 1; b >>= 1 }
@@ -56,6 +82,9 @@ export function creerRendu(canvas) {
   // image en direct du terrain pour l'écran géant
   const camTV = new T.PerspectiveCamera(16, 512 / 240, 1, 400), tv = new T.WebGLRenderTarget(512, 240, { ...opt, depthBuffer: true, samples: 0 }); camTV.up.set(0, 0, 1); camTV.layers.set(1);
   function direct() { r.setRenderTarget(tv); r.setClearColor(0x050405, 1); r.clear(); r.render(scene, camTV); r.setClearColor(0, 1) }
+  // vue depuis le projecteur principal, pour les ombres
+  const NO = mobile ? 1536 : 2048, camO = new T.OrthographicCamera(-1, 1, 1, -1, 1, 140), omb = new T.WebGLRenderTarget(NO, NO, { depthBuffer: true, generateMipmaps: false, minFilter: T.NearestFilter, magFilter: T.NearestFilter }), vide = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1), dO = new T.Vector3(), mO = new T.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1); vide.needsUpdate = true; omb.depthTexture = new T.DepthTexture(NO, NO, T.UnsignedIntType); camO.layers.set(2); camO.up.set(0, 0, 1); U.uOmb.value = vide;
+  function ombrer(c, rayon) { if (!c) { U.uOmb.value = vide; U.uOmbK.value = 0; return } dO.copy(U.uCle.value).sub(c).normalize(); camO.position.copy(c).addScaledVector(dO, 70); camO.lookAt(c); camO.left = camO.bottom = -rayon; camO.right = camO.top = rayon; camO.updateProjectionMatrix(); camO.updateMatrixWorld(); U.uOmb.value = vide; U.uOmbK.value = 0; r.setRenderTarget(omb); r.clear(); r.render(scene, camO); U.uOmbM.value.copy(mO).multiply(camO.projectionMatrix).multiply(camO.matrixWorldInverse); U.uOmbL.value.set(1 / (2 * rayon), 139); U.uOmb.value = omb.depthTexture; U.uOmbK.value = 1 }
   // photo prise depuis un siège, pour le billet
   function photo(w, h, p, t, fov) {
     const c = new T.PerspectiveCamera(fov, w / h, .3, 9000); c.up.set(0, 0, 1); c.position.copy(p); c.lookAt(t); c.updateMatrixWorld(); const o = U.uOeil.value.clone(); U.uOeil.value.copy(p); const a = new T.WebGLRenderTarget(w, h, { ...opt, depthBuffer: true, samples: 4 }), z = new T.WebGLRenderTarget(w, h, { type: T.UnsignedByteType, depthBuffer: false }), v = [F.uFuite.value, F.uHalo.value, F.uVoile.value.w, F.uTeinte.value.w, F.uAsp.value];
@@ -64,9 +93,9 @@ export function creerRendu(canvas) {
   }
   function rendre(o = {}) {
     r.info.reset(); r.setRenderTarget(base); r.clear(); if (o.monde !== false) r.render(scene, cam); if (o.billet) { r.render(fondSc, cam2); r.clearDepth(); r.render(scene2, cam2) } let src = base.texture, sw = W, sh = H;
-    B.forEach((x, i) => { bas.uniforms.t.value = src; bas.uniforms.p.value.set(1 / sw, 1 / sh); bas.uniforms.s.value = i ? 0 : 1.05; passe(bas, x); src = x.texture; sw = x.width; sh = x.height });
+    B.forEach((x, i) => { bas.uniforms.t.value = src; bas.uniforms.p.value.set(1 / sw, 1 / sh); bas.uniforms.s.value = i ? 0 : 1.35; passe(bas, x); src = x.texture; sw = x.width; sh = x.height });
     for (let i = B.length - 2; i >= 0; i--) { const s = B[i + 1]; haut.uniforms.t.value = i === B.length - 2 ? s.texture : s.monte.texture; haut.uniforms.b.value = B[i].texture; haut.uniforms.p.value.set(1 / s.width, 1 / s.height); B[i].monte ||= new T.WebGLRenderTarget(B[i].width, B[i].height, opt); passe(haut, B[i].monte) }
     F.t.value = base.texture; F.b.value = B[0].monte.texture; passe(fin, null);
   }
-  r.setClearColor(0, 1); return { r, scene, cam, scene2, fondSc, cam2, camTV, tv, direct, photo, F, taille, rendre, get q() { return q } };
+  r.setClearColor(0, 1); return { r, scene, cam, scene2, fondSc, cam2, camTV, tv, direct, photo, ombrer, F, taille, rendre, get q() { return q } };
 }
