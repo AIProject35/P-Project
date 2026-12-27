@@ -8,7 +8,7 @@ import acteurs as A
 OUT, TMP, ETAPE = sys.argv[1], sys.argv[2], sys.argv[3]; os.makedirs(TMP, exist_ok=True); NI = 24; R90 = np.array([[0, -1, 0, 0], [1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1.]])
 # nom : (geste, durée de boucle cherchée en secondes, geste des jambes s'il diffère)
 GESTES = dict(assis1=('m_sit_chair_idle_neutral_01', 4, 6), assis2=('f_sit_chair_idle_look_around', 4, 6), assis3=('m_sit_chair_idle_relaxed_01', 4, 6), assisbravo=('m_claphands_01', 1.2, 2.4), bravo=('m_claphands_02', 1.2, 2.4), debout=('m_idle_neutral_01', 3, 5), joie1=('m_cheer_01', 1.5, 3), joie2=('m_cheer_02', 1.5, 3), joie3=('m_cheer_04', 1.5, 3), joie4=('f_cheer_03', 1.5, 3), joie5=('m_cheer_05', 1.5, 3), course=('m_run_fast_01', .4, .9), trot=('m_run_slow_01', .6, 1.1), marche=('m_walk_neutral_01', .8, 1.4), attente=('m_idle_neutral_02', 3, 5))
-NG = list(GESTES)
+NG = list(GESTES); MAINS = [A.IX[f'{c} {n}'] for c in 'LR' for n in ('Hand', 'Finger0', 'Finger2', 'Finger21')]
 
 if ETAPE in ('gestes', 'corps'):
     import bpy
@@ -55,19 +55,24 @@ if ETAPE == 'corps':
                 for j, q in enumerate(np.linspace(0, 1, 9)): z = nk[2] - .03 - q * L; sel = V[(np.abs(V[:, 2] - z) < .03) & (np.abs(V[:, 1] - sg * .07) < .05)]; x = sel[:, 0].max() if len(sel) else dos; X[j] = np.stack([np.full(4, x + .016 + .003 * np.sin(6 * q)), sg * (.066 + .01 * q) + ww * .055, np.full(4, z)], 1)
                 X[:, :, 0] = np.maximum(X[:, :, 0], np.minimum.accumulate(X[:, :, 0][::-1], 0)[::-1]); extra.append((grille(X), 'Spine2'))
         [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]        # le modèle d'origine ne doit pas faire d'ombre
-        def alleger(k, F, U, cible):
+        def alleger(k, F, U, cible, fin):
             ix, inv = np.unique(F, return_inverse=True); F2 = inv.reshape(-1, 3); m = bpy.data.meshes.new('d'); m.from_pydata(V[ix].tolist(), [], F2.tolist()); u = m.uv_layers.new(); u.data.foreach_set('uv', U.reshape(-1, 2).astype(np.float32).ravel()); o = bpy.data.objects.new('d', m); sc.collection.objects.link(o)
             for b in range(28): g = o.vertex_groups.new(name=str(b)); [g.add([int(j)], float(W[ix[j], b]), 'REPLACE') for j in np.nonzero(W[ix, b] > .004)[0]]
-            if len(F2) > cible: mo = o.modifiers.new('d', 'DECIMATE'); mo.ratio = cible / len(F2); mo.use_collapse_triangulate = True
+            main = W[ix][:, MAINS].sum(1); g = o.vertex_groups.new(name='main'); [g.add([int(j)], 1., 'REPLACE') for j in np.nonzero(main > .5)[0]]; nm = int((main[F2] > .5).any(1).sum())
+            if fin and k == 0: cible += nm        # de près, la main garde toutes ses facettes
+            if len(F2) > cible:
+                mo = o.modifiers.new('d', 'DECIMATE'); mo.ratio = cible / len(F2); mo.use_collapse_triangulate = True
+                if fin and k == 0: mo.vertex_group = 'main'; mo.invert_vertex_group = True; mo.vertex_group_factor = 1000
             m = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); m.calc_loop_triangles(); v = np.array([q.co for q in m.vertices]); L = np.array([q.loops for q in m.loop_triangles]); l2 = np.empty(len(m.loops), int); m.loops.foreach_get('vertex_index', l2); u2 = np.empty(len(m.loops) * 2); m.uv_layers[0].data.foreach_get('uv', u2); w2 = np.zeros((len(v), 28))
             for q in m.vertices:
-                for e in q.groups: w2[q.index, e.group] = e.weight
+                for e in q.groups:
+                    if e.group < 28: w2[q.index, e.group] = e.weight
             bpy.data.objects.remove(o); return v, l2[L], u2.reshape(-1, 2)[L], w2
-        for niv, q in (('pres', (1700, 1500, 500)), ('loin', (330, 210, 40))):
+        for niv, q in [x for x in (('pres', (2000, 2400, 640)), ('loin', (330, 210, 40))) if x[0] in os.environ.get('NIV', 'pres loin')]:
             VV, FF, UU, MM, WW, nn = [], [], [], [], [], 0
             for k, F, U in P:
                 if niv == 'loin' and k == 2 and len(F) < 60: continue
-                v, f, u, w2 = alleger(k, F, U, q[k]); ar = np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1); f, u = f[ar > 1e-9], u[ar > 1e-9]; VV.append(v); FF.append(f + nn); UU.append(u); MM.append(np.full(len(f), k)); WW.append(w2); nn += len(v)
+                v, f, u, w2 = alleger(k, F, U, q[k], niv == 'pres'); ar = np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1); f, u = f[ar > 1e-9], u[ar > 1e-9]; VV.append(v); FF.append(f + nn); UU.append(u); MM.append(np.full(len(f), k)); WW.append(w2); nn += len(v)
             for (v, f4, u), os_ in extra:
                 f = np.array([[q[0], q[1], q[2]] for q in f4] + [[q[0], q[2], q[3]] for q in f4]); 
                 if niv == 'loin': f = f.reshape(2, -1, 3)[:, ::1].reshape(-1, 3)
