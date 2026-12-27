@@ -35,9 +35,10 @@ export function cuvette(scene, tex) {
   { const m = matiere('varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }', LUM + OMBRE + `
     uniform sampler2D uTx, uNo; uniform vec4 uJ[24]; varying vec3 vP;
     float tr(float d, float w) { float f = fwidth(d) + .0001; return clamp((w * .5 - abs(d)) / f + .5, 0., 1.); }
-    float seg(vec2 p, vec2 a, vec2 b) { vec2 q = clamp(p, min(a, b), max(a, b)); float d = distance(p, q), f = fwidth(d) + .0001; return clamp((.06 - d) / f + .5, 0., 1.) * min(1., .12 / f + .25); }
-    float cer(vec2 p, float r) { float d = length(p) - r, f = fwidth(d) + .0001; return clamp((.06 - abs(d)) / f + .5, 0., 1.) * min(1., .12 / f + .25); }
-    void main() { vec2 p = vP.xy, a = vec2(p.x, abs(p.y)); float d = distance(uOeil, vP);
+    vec2 fp; float trait(float d, float f) { float w = max(.06, f * .62); return clamp((w - d) / f + .5, 0., 1.) * min(1., .55 + .06 / f); }
+    float seg(vec2 p, vec2 a, vec2 b) { return trait(distance(p, clamp(p, min(a, b), max(a, b))), a.x == b.x ? fp.x : fp.y); }
+    float cer(vec2 p, float r) { float l = length(p); vec2 k = p / max(l, .001); return trait(abs(l - r), sqrt(dot(k * k, fp * fp))); }
+    void main() { fp = vec2(length(vec2(dFdx(vP.x), dFdy(vP.x))), length(vec2(dFdx(vP.y), dFdy(vP.y)))) + 1e-4; vec2 p = vP.xy, a = vec2(p.x, abs(p.y)); float d = distance(uOeil, vP);
       vec3 det = mix(vec3(1.), texture2D(uTx, p * .42).rgb * 2., 1. - smoothstep(25., 130., d)) * mix(vec3(1.), texture2D(uTx, p * .061).rgb * 2., .55); vec3 n = normalize(mix(vec3(0., 0., 1.), texture2D(uNo, p * .42).xyz * 2. - 1., .55 * (1. - smoothstep(10., 60., d))));
       float b = smoothstep(-.06, .06, sin(p.y * 3.14159 / 5.25)), b2 = smoothstep(-.06, .06, sin(p.x * 3.14159 / 5.667)); vec3 e = normalize(uOeil - vP); float sens = dot(normalize(e.xy + 1e-4), vec2(0., 1.)); float tonte = (b * 2. - 1.) * (.13 + .10 * sens) + (b2 * 2. - 1.) * .05;
       vec3 c = vec3(.062, .235, .034) * (1. + tonte * 1.6) * det * (.94 + .12 * bruit(p * .17)); c *= .93 + .14 * bruit(p * .9 + 4.);

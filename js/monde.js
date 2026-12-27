@@ -48,7 +48,7 @@ float ombre(vec3 p, vec3 n) { if (uOmbK < .01) return 1.; vec3 q = (uOmbM * vec4
   return mix(1., s / 9., uOmbK * bord); }`;
 export const BRUME = SOIR + /* glsl */`uniform vec3 uOeil;
 vec3 horizon(vec3 d) { float s = max(dot(normalize(d.xy + 1e-5), normalize(SOIR.xy)) * .5 + .5, 0.); s *= s; return mix(vec3(.034, .050, .105), vec3(.36, .185, .215), s * s * .85); }
-vec3 brume(vec3 c, vec3 p) { float d = distance(p, uOeil); vec3 h = mix(horizon(p - uOeil) * .62, vec3(.040, .052, .104), smoothstep(.02, .34, (uOeil.z - p.z) / d)); return mix(c, h, (1. - exp(-d / 4200.)) * .92 * exp(-max(p.z, 0.) / 900.)); }`;
+vec3 brume(vec3 c, vec3 p) { float d = distance(p, uOeil); vec3 h = mix(horizon(p - uOeil) * vec3(.46, .52, .66), vec3(.030, .046, .108), smoothstep(.0, .22, (uOeil.z - p.z) / d)); return mix(c, h, (1. - exp(-d / 4200.)) * .92 * exp(-max(p.z, 0.) / 900.)); }`;
 
 export const matiere = (vertexShader, fragmentShader, o = {}) => { const { uniforms = {}, ...r } = o; const ca = '#define ca(x) ((x) * (x))\n'; return new T.ShaderMaterial({ vertexShader: ca + vertexShader, fragmentShader: ca + fragmentShader, uniforms: { ...U, ...uniforms }, toneMapped: false, ...r }) };
 
