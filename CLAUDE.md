@@ -21,6 +21,9 @@
 - Matières réelles : Poly Haven et ambientCG (CC0).
 - À la fin, si le site est bon : en faire un skill réutilisable.
 
+## Signature
+« Un site par lamaisonvitrine.fr » (lien vers https://lamaisonvitrine.fr) : visible, discrète, à l'ouverture et dans la fenêtre d'infos. Demande du client, à garder.
+
 ## Retour du client sur la première version (à ne jamais oublier)
 « Pas réaliste, pas organisé, l'inspection du billet au début ne sert à rien, les billets ne sont pas beaux, ultra plat, aucune émotion, pas le ressenti du short. »
 - **Ouvrir sur le vertige**, pas sur un billet : la Terre de nuit vue de l'espace, le soleil, puis la chute.

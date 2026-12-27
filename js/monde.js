@@ -46,7 +46,7 @@ float ombre(vec3 p, vec3 n) { if (uOmbK < .01) return 1.; vec3 q = (uOmbM * vec4
   for (int i = 0; i < 9; i++) { float r = sqrt((float(i) + .5) / 9.); s += step(z, texture2D(uOmb, q.xy + e * r * w).r); e = mat2(-.7374, .6755, -.6755, -.7374) * e; }
   return mix(1., s / 9., uOmbK * bord); }`;
 export const BRUME = SOIR + /* glsl */`uniform vec3 uOeil;
-vec3 horizon(vec3 d) { float s = max(dot(normalize(d.xy + 1e-5), normalize(SOIR.xy)) * .5 + .5, 0.); s *= s; return mix(vec3(.030, .042, .085), vec3(.62, .235, .085), s * s * .85); }
+vec3 horizon(vec3 d) { float s = max(dot(normalize(d.xy + 1e-5), normalize(SOIR.xy)) * .5 + .5, 0.); s *= s; return mix(vec3(.034, .050, .105), vec3(.50, .215, .135), s * s * .85); }
 vec3 brume(vec3 c, vec3 p) { float d = distance(p, uOeil); return mix(c, horizon(p - uOeil) * .62, (1. - exp(-d / 4200.)) * .92 * exp(-max(p.z, 0.) / 900.)); }`;
 
 export const matiere = (vertexShader, fragmentShader, o = {}) => { const { uniforms = {}, ...r } = o; return new T.ShaderMaterial({ vertexShader, fragmentShader, uniforms: { ...U, ...uniforms }, toneMapped: false, ...r }) };
@@ -85,6 +85,10 @@ export function creerRendu(canvas) {
   // vue depuis le projecteur principal, pour les ombres
   const NO = mobile ? 1536 : 2048, camO = new T.OrthographicCamera(-1, 1, 1, -1, 1, 140), omb = new T.WebGLRenderTarget(NO, NO, { depthBuffer: true, generateMipmaps: false, minFilter: T.NearestFilter, magFilter: T.NearestFilter }), vide = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1), dO = new T.Vector3(), mO = new T.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1); vide.needsUpdate = true; omb.depthTexture = new T.DepthTexture(NO, NO, T.UnsignedIntType); camO.layers.set(2); camO.up.set(0, 0, 1); U.uOmb.value = vide;
   function ombrer(c, rayon) { if (!c) { U.uOmb.value = vide; U.uOmbK.value = 0; return } dO.copy(U.uCle.value).sub(c).normalize(); camO.position.copy(c).addScaledVector(dO, 70); camO.lookAt(c); camO.left = camO.bottom = -rayon; camO.right = camO.top = rayon; camO.updateProjectionMatrix(); camO.updateMatrixWorld(); U.uOmb.value = vide; U.uOmbK.value = 0; r.setRenderTarget(omb); r.clear(); r.render(scene, camO); U.uOmbM.value.copy(mO).multiply(camO.projectionMatrix).multiply(camO.matrixWorldInverse); U.uOmbL.value.set(1 / (2 * rayon), 139); U.uOmb.value = omb.depthTexture; U.uOmbK.value = 1 }
+  // la rue mouillée : la même scène vue depuis dessous le sol, floue là où le sol est rugueux
+  let mir = null; const camM = new T.PerspectiveCamera(); camM.layers.set(3); camM.up.set(0, 0, -1); const mM = new T.Matrix4(), vM = new T.Vector3();
+  function refleter(z, u) { const w = Math.max(8, W >> 1), h = Math.max(8, H >> 1); if (!mir || mir.width !== w || mir.height !== h) { mir?.dispose(); mir = new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, depthBuffer: true, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter }) }
+    camM.position.set(cam.position.x, cam.position.y, 2 * z - cam.position.z); cam.getWorldDirection(vM); vM.z *= -1; vM.add(camM.position); camM.lookAt(vM); camM.updateMatrixWorld(); camM.projectionMatrix.copy(cam.projectionMatrix); camM.projectionMatrixInverse.copy(cam.projectionMatrixInverse); u.miroirK.value = 0; u.miroir.value = null; const o = U.uOeil.value.clone(); U.uOeil.value.copy(camM.position); r.setRenderTarget(mir); r.clear(); r.render(scene, camM); U.uOeil.value.copy(o); u.miroirM.value.copy(mO).multiply(camM.projectionMatrix).multiply(camM.matrixWorldInverse); u.miroir.value = mir.texture; u.miroirK.value = 1 }
   // photo prise depuis un siège, pour le billet
   function photo(w, h, p, t, fov) {
     const c = new T.PerspectiveCamera(fov, w / h, .3, 9000); c.up.set(0, 0, 1); c.position.copy(p); c.lookAt(t); c.updateMatrixWorld(); const o = U.uOeil.value.clone(); U.uOeil.value.copy(p); const a = new T.WebGLRenderTarget(w, h, { ...opt, depthBuffer: true, samples: 4 }), z = new T.WebGLRenderTarget(w, h, { type: T.UnsignedByteType, depthBuffer: false }), v = [F.uFuite.value, F.uHalo.value, F.uVoile.value.w, F.uTeinte.value.w, F.uAsp.value];
@@ -92,10 +96,10 @@ export function creerRendu(canvas) {
     const d = new Uint8Array(w * h * 4); r.readRenderTargetPixels(z, 0, 0, w, h, d); r.setRenderTarget(null); a.dispose(); z.dispose(); const k = document.createElement('canvas'); k.width = w; k.height = h; const x = k.getContext('2d'), im = x.createImageData(w, h); for (let y = 0; y < h; y++) im.data.set(d.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4); x.putImageData(im, 0, 0); return k;
   }
   function rendre(o = {}) {
-    r.info.reset(); r.setRenderTarget(base); r.clear(); if (o.monde !== false) r.render(scene, cam); if (o.billet) { r.render(fondSc, cam2); r.clearDepth(); r.render(scene2, cam2) } let src = base.texture, sw = W, sh = H;
+    r.info.reset(); r.setRenderTarget(base); r.clear(); if (o.espace) { r.render(o.espace, cam); r.clearDepth() } else if (o.monde !== false) r.render(scene, cam); if (o.billet) { r.render(fondSc, cam2); r.clearDepth(); r.render(scene2, cam2) } let src = base.texture, sw = W, sh = H;
     B.forEach((x, i) => { bas.uniforms.t.value = src; bas.uniforms.p.value.set(1 / sw, 1 / sh); bas.uniforms.s.value = i ? 0 : 1.35; passe(bas, x); src = x.texture; sw = x.width; sh = x.height });
     for (let i = B.length - 2; i >= 0; i--) { const s = B[i + 1]; haut.uniforms.t.value = i === B.length - 2 ? s.texture : s.monte.texture; haut.uniforms.b.value = B[i].texture; haut.uniforms.p.value.set(1 / s.width, 1 / s.height); B[i].monte ||= new T.WebGLRenderTarget(B[i].width, B[i].height, opt); passe(haut, B[i].monte) }
     F.t.value = base.texture; F.b.value = B[0].monte.texture; passe(fin, null);
   }
-  r.setClearColor(0, 1); return { r, scene, cam, scene2, fondSc, cam2, camTV, tv, direct, photo, ombrer, F, taille, rendre, get q() { return q } };
+  r.setClearColor(0, 1); return { r, scene, cam, scene2, fondSc, cam2, camTV, tv, direct, photo, ombrer, refleter, F, taille, rendre, get q() { return q } };
 }
