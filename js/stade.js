@@ -22,7 +22,7 @@ export const Stade = (() => {
   // Sièges déjà pris : simulation fixe, par petits groupes, comme de vraies ventes
   const hasard = (a, b, c) => { let h = Math.imul(a, 374761393) ^ Math.imul(b, 668265263) ^ Math.imul(c, 2147483647 - 1300); h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296 };
   const achetes = new Set(), cle = (n, r, s) => `${n}-${r}-${s}`;
-  const libre = (n, r, s) => { const b = blocs.get(n); if (!b || r < 1 || r > b.rangs.length || s < 1 || s > b.rangs[r - 1] || achetes.has(cle(n, r, s))) return false; const plein = .66 + .22 * hasard(n, 7, 1); return hasard(n, r, Math.floor((s + r * 5) / 4) + 99) > plein && hasard(n * 3, r, s) > .08 };
+  const libre = (n, r, s) => { const b = blocs.get(n); if (!b || r < 1 || r > b.rangs.length || s < 1 || s > b.rangs[r - 1] || achetes.has(cle(n, r, s))) return false; /* les virages du bas sont presque pleins */ const plein = !b.haut && (b.cote === 'N' || b.cote === 'S') ? .90 + .04 * hasard(n, 7, 1) : .66 + .22 * hasard(n, 7, 1); return hasard(n, r, Math.floor((s + r * 5) / 4) + 99) > plein && hasard(n * 3, r, s) > .08 };
   const libres = n => { const b = blocs.get(n); if (b.libres === undefined) { b.libres = 0; b.suite = 0; b.rangs.forEach((m, k) => { let q = 0; for (let s = 1; s <= m; s++) if (libre(n, k + 1, s)) { b.libres++; b.suite = Math.max(b.suite, ++q) } else q = 0 }) } return b };
   const siege = (n, r, s) => {                                             // coordonnées des yeux d'une personne assise
     const b = blocs.get(n), e = ETAGE[b.haut], d = e.d0 + (r - .45) * e.pas, m = b.rangs[r - 1], off = (s - 1 - (m - 1) / 2) * .52, [x, y] = point(b.cote, (b.b + .5) / b.nb + off / longueur(b.cote, d), d), z = e.z0 + (r - 1) * e.h + 1.28;

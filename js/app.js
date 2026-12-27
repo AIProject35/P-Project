@@ -181,7 +181,7 @@ function dessiner(dt, reel) {
   if (!orbit && q < .97 && z < 420) M.refleter(-.3, V.av); else V.av.miroirK.value = 0;
   bruit.maj(q, G.vitesse, z, uBut, tBut, joie, dt); /* l'objectif : net sur le bloc, puis sur le voisin de devant quand on s'assoit, puis sur le jeu ; le reste s'adoucit */
   const o2 = rampe(q, 1.45, 1.85) * (1 - rampe(q, 2.12, 2.4)), o3 = rampe(q, 2.55, 2.8) * (1 - rampe(q, 4.3, 4.6)), dB = o2 > 0 ? Math.max(3, M.cam.position.distanceTo(V3.set(...reperes().c))) : 10, dV = 1 / mel(1 / 3.4, 1 / 42, rampe(q, 2.82, 2.99));
-  M.rendre({ monde: vuMonde, billet: aBillet, espace: orbit ? monde.E.scene : null, nuages: !orbit && V.voile.visible ? V.mer : null, creux: mel(.9, .66, o2), objectif: o2 > 0 ? { z: dB, k: .16 * o2, tol: .035, max: .009 } : o3 > 0 ? { z: dV, k: .0125 * o3, tol: .004, max: .0085 } : null });
+  M.rendre({ monde: vuMonde, billet: aBillet, espace: orbit ? monde.E.scene : null, nuages: !orbit && V.voile.visible ? V.mer : null, creux: mel(.9, .52, o2), objectif: o2 > 0 ? { z: dB, k: .16 * o2, tol: .035, max: .009 } : o3 > 0 ? { z: dV, k: mel(.0125, .019, joie) * o3, tol: .004, max: mel(.0085, .0115, joie) } : null });
   /* résolution qui suit la puissance de l'appareil */
   if (reel > 2 && reel < 119 && vuMonde) { poids += reel; if (++dessiner.n >= 36) { const m = poids / dessiner.n; poids = dessiner.n = 0; if (m > 25 && Q > .62) regler(Math.max(.62, Q * (m > 40 ? .72 : .86))); else if (m < 14.5 && Q < Qmax * .98 && dessiner.haut < 3) { dessiner.haut++; regler(Math.min(Qmax, Q * 1.12)) } } }
 }
