@@ -2,11 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Virage, places de stade</title>
-<meta name="claude:search" content="Billetterie de football de démonstration, en français et en vraie 3D temps réel (WebGL). On déchire un billet, on plonge depuis le ciel vers un stade de nuit, le toit s’ouvre, on touche une tribune, on touche un siège libre, on s’assoit à cette place exacte pendant le match, le public explose sur un penalty, puis on reçoit son billet 3D avec QR code. Match, prix et places fictifs.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virage, la billetterie en 3D</title>
+<meta name="claude:search" content="Billetterie de football de démonstration, en français et en vraie 3D temps réel (WebGL). On plonge depuis le ciel vers un stade de nuit, le toit s’ouvre, on touche une tribune, on touche un siège libre, on s’assoit à cette place exacte pendant le match, le public explose sur un penalty, puis on reçoit son billet 3D avec QR code. Interface façon iOS : une feuille en verre qui est le billet et se remplit. Match, prix et places fictifs.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Choisis ta place au stade en 3D, assieds-toi pour voir la vue, prends ton billet. Démonstration, match fictif.">
-<meta name="theme-color" content="#0d0508">
+<meta name="theme-color" content="#05070d">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="lib/three.min.js">
 <link rel="stylesheet" href="css/site.css">
@@ -15,100 +15,89 @@
 <a class="saut" href="#commande" data-aller="5">Aller à la commande</a>
 
 <header>
-  <a class="marque" href="#" data-aller="0">Virage</a>
-  <p class="match">Nord – Sud, samedi 29 mai 2027, 21 h</p>
-  <button id="mes" class="puce" hidden>Mes billets</button>
+  <a class="marque" href="#" data-aller="0" aria-label="Virage, retour au début">Virage</a>
+  <div class="outils">
+    <button id="mes" class="verre capsule" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6h15A1.5 1.5 0 0 1 21 7.5v2.3a2.3 2.3 0 0 0 0 4.4v2.3a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-2.3a2.3 2.3 0 0 0 0-4.4V7.5A1.5 1.5 0 0 1 4.5 6ZM14.5 9v1.2M14.5 13.8V15"/></svg><span></span></button>
+    <button class="verre rond infos-btn" aria-label="À savoir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v6M12 7.2v.1"/><circle cx="12" cy="12" r="9"/></svg></button>
+  </div>
 </header>
 
 <main>
 <div id="piste">
-  <div id="scene">
+  <div id="scene" data-e="0">
     <canvas id="monde" tabindex="0" aria-label="Stade en 3D. Flèches pour changer de tribune ou de siège, Entrée pour continuer."></canvas>
     <div id="voile" aria-hidden="true"></div>
     <p id="etiquette" aria-hidden="true"></p>
-    <p id="attente" role="status">Le stade se prépare</p>
+    <p id="attente" role="status">Le stade s’allume</p>
 
-    <section class="etape" id="e-depart">
-      <h1>Choisis ta place au stade.</h1>
-      <div class="bas"><p>Fais défiler pour déchirer le billet.</p><button class="btn" data-aller="1">Choisir ma place</button></div>
+    <section id="e-depart">
+      <h1>Ta place t’attend.</h1>
+      <p class="match">Nord – Sud<br>Samedi 29 mai 2027, 21 h</p>
+      <button class="btn" data-aller="1">Choisir ma place</button>
+      <svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 6 7-6"/></svg>
     </section>
 
-    <section class="etape" id="e-ciel" aria-hidden="true">
-      <p class="altitude"><b data-t="alt">3 000</b> m</p>
-    </section>
+    <p id="e-ciel" aria-hidden="true"><b data-t="alt">2 750</b><span>mètres</span></p>
 
-    <section class="etape" id="e-tribune">
-      <div class="tete">
-        <h2>Touche une tribune</h2>
-        <div class="tarifs" role="group" aria-label="Filtrer par prix"></div>
-      </div>
-      <div class="fiche" aria-live="polite">
-        <p class="bloc">Bloc <b data-t="n"></b><span class="prix"><b data-t="prix"></b> €</span></p>
-        <p class="ou"><span data-t="ou"></span><br><span data-t="libres"></span></p>
-        <div class="reglages">
-          <div class="nombre" role="group" aria-label="Nombre de places"><button data-nb="-1" aria-label="Une place de moins">−</button><output data-t="nb"></output><button data-nb="1" aria-label="Une place de plus">+</button></div>
-          <button class="lien" id="pour-moi">Meilleures places</button>
-        </div>
-        <button class="btn" data-aller="2">Voir les sièges</button>
-      </div>
-    </section>
+    <div id="e-tribune" class="segments verre" role="group" aria-label="Filtrer par prix"></div>
 
-    <section class="etape" id="e-siege">
-      <div class="tete">
-        <h2>Touche ton siège</h2>
-        <p class="aide">Les vides sont libres. Glisse pour en voir plus.</p>
-      </div>
-      <div class="fiche">
-        <div class="titre">
-          <button class="rond" data-voisin="-1" aria-label="Bloc précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <p class="bloc">Bloc <b data-t="n"></b></p>
-          <button class="rond" data-voisin="1" aria-label="Bloc suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
-        <p class="ou choix" aria-live="polite"></p>
-        <button class="btn" data-aller="3" data-besoin>M’asseoir ici</button>
-      </div>
-    </section>
-
-    <section class="etape" id="e-vue">
-      <div class="fiche">
-        <p class="bloc"><span data-t="place"></span></p>
-        <p class="ou"><span data-t="distances"></span></p>
-        <button class="btn" data-aller="5" data-besoin><span data-t="prendre"></span></button>
-        <button class="lien" data-aller="2">Changer de siège</button>
-      </div>
-    </section>
-
-    <section class="etape" id="e-but">
+    <section id="e-but" aria-live="polite">
+      <p class="score"><span>Nord</span><b data-t="s1">1</b><i></i><b data-t="s2">0</b><span>Sud</span></p>
       <h2>But !</h2>
-      <p class="score">Nord <b data-t="s1">1</b> <b data-t="s2">0</b> Sud</p>
     </section>
 
-    <section class="etape" id="e-commande">
-      <form id="commande" class="fiche" novalidate>
-        <h2 data-t="titre">Ta commande</h2>
-        <p class="ou" id="etat" role="status"></p>
-        <label class="nom"><span>Nom sur le billet</span><input id="nom" maxlength="26" autocomplete="off"></label>
-        <button class="btn" id="payer"></button>
-        <button type="button" class="lien" id="retour">Changer de siège</button>
-        <p class="petit">Démonstration, tout est inventé. <button type="button" class="infos-btn">À savoir</button></p>
-      </form>
+    <section id="feuille" class="verre" aria-label="Ton billet">
+      <nav class="champs" aria-label="Ton billet, case par case">
+        <button data-aller="1"><span>Bloc</span><b data-c="n"></b></button>
+        <button data-aller="2"><span>Rang</span><b data-c="rang"></b></button>
+        <button data-aller="2"><span data-t="motsiege">Siège</span><b data-c="sieges"></b></button>
+        <button data-aller="5"><span>Total</span><b data-c="total"></b></button>
+      </nav>
+      <div class="volets">
+        <div class="volet" id="v1">
+          <h2>Choisis ta tribune</h2>
+          <p class="ou" aria-live="polite"><span data-t="ou"></span><br><span data-t="libres"></span></p>
+          <div class="reglages">
+            <div class="nombre" role="group" aria-label="Nombre de places"><button data-nb="-1" aria-label="Une place de moins"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><output data-t="nbt"></output><button data-nb="1" aria-label="Une place de plus"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div>
+            <button class="btn gris" id="pour-moi">Les meilleures</button>
+          </div>
+          <button class="btn" data-aller="2">Voir les sièges</button>
+        </div>
+        <div class="volet" id="v2">
+          <div class="titre">
+            <button class="rond" data-voisin="-1" aria-label="Bloc précédent"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+            <div><h2>Touche ton siège</h2><p class="ou" data-t="aide" aria-live="polite"></p></div>
+            <button class="rond" data-voisin="1" aria-label="Bloc suivant"><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+          </div>
+          <button class="btn" data-aller="3" data-besoin>M’asseoir ici</button>
+        </div>
+        <div class="volet" id="v3">
+          <h2>Voilà ta vue.</h2>
+          <p class="ou" data-t="distances"></p>
+          <div class="deux"><button class="btn gris" data-aller="2">Changer</button><button class="btn" data-aller="5" data-besoin data-t="prendre"></button></div>
+        </div>
+        <form class="volet" id="commande" novalidate>
+          <h2 data-t="titre">C’est ta place.</h2>
+          <p class="ou" id="etat" role="status"></p>
+          <label class="nom"><span>Nom</span><input id="nom" maxlength="26" autocomplete="off" placeholder="Sur le billet" enterkeyhint="done"></label>
+          <button class="btn" id="payer"></button>
+          <p class="petit">Démonstration : rien n’est débité.</p>
+        </form>
+      </div>
     </section>
-
-    <nav id="rail" aria-label="Étapes">
-      <div class="ligne"><svg id="balle" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11"/><path d="M0-4.6 4.4-1.4 2.7 3.7H-2.7L-4.4-1.4ZM0-11V-4.6M10.5-3.4 4.4-1.4M6.5 8.9 2.7 3.7M-6.5 8.9-2.7 3.7M-10.5-3.4-4.4-1.4"/></svg></div>
-      <a href="#" data-aller="0" style="--k:0">Départ</a><a href="#tribune" data-aller="1" style="--k:1">Tribune</a><a href="#siege" data-aller="2" style="--k:2">Siège</a><a href="#vue" data-aller="3" style="--k:3">Vue</a><a href="#but" data-aller="4" style="--k:4">But</a><a href="#billet" data-aller="5" style="--k:5">Billet</a>
-    </nav>
   </div>
 </div>
 </main>
 
-<dialog id="portefeuille" aria-labelledby="titre-mes"><div class="haut"><h2 id="titre-mes">Mes billets</h2><button class="rond" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pile" id="gardes"></div></dialog>
+<dialog id="portefeuille" aria-labelledby="titre-mes"><div class="haut"><h2 id="titre-mes">Mes billets</h2><button class="rond fermer" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div><div class="pile" id="gardes"></div></dialog>
 
 <dialog id="infos" aria-labelledby="t-infos">
-  <div class="haut"><h2 id="t-infos">À savoir</h2><button class="rond" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <p>Virage est une démonstration. Le stade, les équipes, le match, les prix et les places libres sont inventés. Rien n’est vendu.</p>
-  <p>Les distances sont calculées siège par siège dans la maquette 3D.</p>
-  <p>Ciel et textures : Poly Haven et ambientCG, CC0. Moteur : three.js, licence MIT. Police : Archivo, OFL.</p>
+  <div class="haut"><h2 id="t-infos">À savoir</h2><button class="rond fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
+  <ul class="liste">
+    <li><b>Tout est inventé</b>Le stade, les équipes, le match, les prix et les places libres. Rien n’est vendu.</li>
+    <li><b>Les distances sont vraies</b>Elles sont calculées siège par siège dans le stade en 3D.</li>
+    <li><b>Merci à</b>Personnages : Microsoft Rocketbox, © 2020 Microsoft, <a href="licences.txt">licence MIT</a>. Voiture : Car Concept, Eric Chadwick et Darmstadt Graphics Group, CC-BY 4.0, simplifiée. Ciel et matières : Poly Haven et ambientCG, CC0. Moteur : three.js, MIT. Polices : Archivo et Inter, OFL.</li>
+  </ul>
 </dialog>
 
 <script type="module" src="js/app.js"></script>

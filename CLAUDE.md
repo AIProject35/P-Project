@@ -11,6 +11,7 @@
 6. Le billet final en 3D : bloc, rang, siège, vue depuis la place, prix, commande.
 
 ## Règles
+- **Se noter sur 10 dans `FICHE.md`, à chaque tour, sur de vraies images. Sous 8,5 dans une catégorie ou en note générale : on retravaille.**
 - La 3D est en direct (WebGL) : jamais une grille 2D ou une image fixe à la place d'un moment clé.
 - Une vraie raison d'exister : choisir sa place et prendre son billet.
 - Droit au but : textes très courts, en français simple.
@@ -33,6 +34,14 @@
 - **Chacun sa tête** : visages, coiffures, corpulences, vêtements différents.
 - **La ville vit** : des voitures qui roulent vraiment (phares, feux rouges), visibles pendant la descente et à l'arrivée.
 - **De vraies couleurs, de vrais effets de lumière (shaders)** : couleurs franches et profondes, reflets, halos de projecteurs, contre-jours, brume traversée par la lumière. Rien de terne.
+- **Interface style Apple, parfaite et responsive** : police système (SF sur iPhone), verre dépoli flottant, feuille en bas de l'écran, grandes marges, coins concentriques, ressorts, cibles d'au moins 44 px, zones sûres de l'iPhone. Jamais de logo ni de marque Apple. À contrôler à 320, 360, 390, 430 px, en paysage, sur tablette et sur ordinateur.
+
+## Direction artistique (« il faut que ça donne envie », tout doit être pensé)
+- **Le rouge se mérite** : stade blanc nacré, nuit bleu-noir (#05070d), pelouse émeraude. Le rouge (#e0261a) = « toi » (ton siège, ton billet) et le but : la façade et tout le stade passent au rouge.
+- **Blanc = libre, rouge = ta place.** Bouton principal blanc, texte noir.
+- **Typographie** : les mots en police système (SF), les chiffres et « But ! » en Archivo très étroit, très gras, très grand (la voix du stade : panneaux, maillots, billet).
+- **Placement** : jamais de texte posé sur la foule. Titre, info et bouton dans une seule feuille de verre, centrés ; l'image reste libre.
+- **La feuille est le billet** : bloc, rang, siège, total se remplissent ; toucher une case y ramène.
 
 ## Les 12 mots du réalisme (short « Say these 12 words to Claude », @ExpertDev1) : tous obligatoires
 Source : commentaire et sous-titres vus sur la capture du client. À cocher un par un, avec une image avant / après pour chacun.

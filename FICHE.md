@@ -1,0 +1,80 @@
+# Fiche de notation de Virage
+
+**Règle du client : 8,5 / 10 minimum dans chaque catégorie et en note générale. En dessous, on retravaille.**
+
+Comment je note, pour ne pas me mentir :
+- uniquement sur des images du vrai site, jamais sur ce que le code est censé faire ;
+- la référence, à côté, c'est le short « 3D Basketball Ticket Website » : 9 / 10 = on ne voit plus la différence de niveau ;
+- à chaque tour, un deuxième juge qui n'a pas travaillé dessus note les mêmes images, et je garde **la plus basse des deux notes** ;
+- ce que je n'ai pas pu vérifier (la fluidité sur un vrai iPhone) est écrit « non vérifié », pas noté au hasard.
+
+## Notes, tour 1 (27 décembre, après les vrais personnages et la nouvelle interface)
+
+| # | Catégorie | Note | Pourquoi |
+|---|---|---|---|
+| 1 | Ouverture, envie dès la 1re seconde | 4,5 | Nuages mauves flous, pas de Terre, pas de vertige |
+| 2 | La chute | 4 | Traînées qui cachent tout, marron, ville en taches |
+| 3 | Le stade vu d'en haut | 5,5 | Belle forme, mais dehors plat, arbres en boules, façade rouge criarde |
+| 4 | Le public | 7,5 | Vrais visages, tous différents. Manque : ombres, lumière, mains plus fines |
+| 5 | Les joueurs | 7 | 11 têtes, vraies tenues. Manque : ombres au sol, matières |
+| 6 | Matières (béton, sièges, pelouse) | 4,5 | Sièges en blocs gris, marches unies |
+| 7 | Lumière et couleurs | 4,5 | Terne, peu de contraste, violet et marron |
+| 8 | Ombres et creux | 3,5 | Presque rien |
+| 9 | Reflets, brume, halo, flou de vitesse | 3,5 | Halo et flou présents, pas de reflets ni de vraie brume |
+| 10 | Ville et voitures | 3 | Les voitures ne sont que des traits de lumière |
+| 11 | L'émotion du but | 6 | La foule se lève, confettis. Manque : fumigènes, stade rouge, son |
+| 12 | Interface | 7 | Feuille de verre qui est le billet. Reste à polir et à contrôler partout |
+| 13 | Typographie et placement | 7,5 | Mots en police système, chiffres géants, plus rien sur la foule |
+| 14 | Le billet final | 5 | Rouge plat, bord ébréché, pas un objet qu'on a envie de garder |
+| 15 | Clarté du parcours | 7,5 | Une action par écran. Manque : arrivée plus évidente sur le siège |
+| 16 | Responsive | non vérifié | À contrôler sur 9 tailles d'écran |
+| 17 | Fluidité | non vérifié | Pas de carte graphique ici ; à tester sur l'iPhone |
+| 18 | Le son | 0 | Il n'y en a pas encore |
+| 19 | Honnêteté (rien de faux) | 9 | Démonstration signalée, distances calculées, licences citées |
+| | **Note générale** | **5,3** | moyenne des 17 notes |
+
+## Tout ce que je peux améliorer
+
+### Ouverture et chute
+- [ ] La Terre de nuit vue de l'espace, le soleil qui se lève sur le bord, les étoiles
+- [ ] Une vraie chute : l'accélération, l'air qui brûle, les nuages qui giflent, puis le silence
+- [ ] Garder la ville lisible pendant la chute : flou de vitesse seulement sur les bords
+- [ ] Finir au ras d'une avenue, au milieu des voitures, avant de monter par-dessus le toit
+### Ville
+- [ ] De vraies voitures 3D qui roulent : phares, feux rouges, roues qui tournent, couleurs différentes
+- [ ] Des supporters qui marchent vers le stade avec leurs écharpes
+- [ ] Chaussée mouillée qui reflète les phares, lampadaires, trottoirs, passages piétons
+- [ ] De vrais arbres à la place des boules
+### Stade
+- [ ] Façade blanche nacrée qui passe au rouge au but
+- [ ] Sièges en vraie forme, plastique qui brille, numéros
+- [ ] Béton avec grain, traces, usure, marches usées
+- [ ] Pelouse : brins, bandes de tonte, humidité, usure devant le but
+- [ ] Tunnel, bancs de touche, caméras, stadiers, photographes
+### Lumière
+- [ ] Heure bleue : ciel profond, dernière braise orange à l'horizon
+- [ ] Projecteurs blancs francs, faisceaux visibles dans la brume
+- [ ] Ombres douces sous les gens et les joueurs
+- [ ] Noir dans les creux : entre les sièges, sous le balcon
+- [ ] Lumière à travers les drapeaux et les oreilles à contre-jour
+- [ ] Halo sur les lampes seulement, couleurs de cinéma, noirs profonds
+### Gens
+- [ ] Contour lumineux à contre-jour pour les têtes devant soi
+- [ ] Téléphones levés, drapeaux, tifo dans le virage Nord
+- [ ] Gestes désynchronisés, enfants, arbitre, stadiers
+### Le but
+- [ ] Le tir au ralenti, le filet qui se tend
+- [ ] Tout le stade rouge, fumigènes, confettis, la caméra qui saute avec la foule
+### Interface
+- [ ] Contrôle à 320, 360, 390, 430, 768, 1024, 1280, 1920 px, et téléphone couché
+- [ ] Texte agrandi, contraste, clavier, lecteur d'écran
+- [ ] Animations à ressort partout, jamais de saut
+### Billet
+- [ ] Un bel objet : papier épais, encre brillante, dorure à chaud, perforation propre
+- [ ] Il arrive comme une récompense, et on le détache soi-même
+### Son
+- [ ] Vent de la chute, rumeur de la ville, stade, sifflet, frappe, clameur ; bouton Son
+### Technique
+- [ ] Fluidité : mesurer le travail par image, alléger sur téléphone
+- [ ] Tester sur le vrai iPhone du client
+- [ ] En faire un skill quand tout est au-dessus de 8,5
