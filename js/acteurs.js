@@ -18,7 +18,7 @@ export async function acteurs() {
   compose('assis10', 'assis2', 'assis1', [[1, 'y', .40, .02], [1, 'z', .30, .03], [4, 'z', .45, .12], [4, 'y', -.25, .04]]);
 compose('assis11', 'assis3', 'attente', [[1, 'y', -.17, .02], [4, 'z', -.35, .10], [7, 'y', -.42, .02], [8, 'y', -.86, .02], [8, 'z', -1.25, .03], [14, 'y', -.50, .02], [15, 'y', -.92, .02], [15, 'z', 1.25, .03]]);
   /* un bras levé vers le terrain ; les deux mains en porte-voix ; un coude au genou, tourné vers le voisin */
-  compose('assis12', 'assis1', 'debout', [[1, 'y', .10, .03], [7, 'x', 2.20, .16], [8, 'x', .35, .12], [14, 'y', -.36, .02], [15, 'y', -.34, .02], [4, 'y', -.20, .05]]);
+  compose('assis12', 'assis1', 'debout', [[1, 'y', .10, .03], [7, 'x', 2.05, .12], [8, 'x', 1.05, .16], [14, 'y', -.36, .02], [15, 'y', -.34, .02], [4, 'y', -.20, .05], [11, 'lz', 1.4, .05], [12, 'lz', 1.4, .05], [10, 'lz', .7, .03]]);
   compose('assis13', 'assis2', 'debout', [[1, 'y', .16, .02], [7, 'y', -.95, .03], [8, 'y', -1.55, .03], [8, 'z', -.55, .02], [14, 'y', -.95, .03], [15, 'y', -1.55, .03], [15, 'z', .55, .02], [4, 'y', -.10, .03]]);
   compose('assis14', 'assis3', 'assis1', [[1, 'y', .42, .02], [1, 'z', -.34, .03], [4, 'z', -.50, .10], [4, 'y', -.40, .04], [14, 'y', -.62, .02], [15, 'y', -1.35, .04], [15, 'z', .45, .02]]);
   /* le téléphone à deux mains, tête baissée ; en pleine discussion avec un voisin, puis avec l'autre */
@@ -30,22 +30,22 @@ compose('assis11', 'assis3', 'attente', [[1, 'y', -.17, .02], [4, 'z', -.35, .10
   /* après le but : mains sur la tête, ou à genoux */
   compose('depit', 'attente', 'debout', [[4, 'y', .32, .05], [7, 'y', -.45, .02], [8, 'y', -1.35, .03], [8, 'z', -.45, .02], [14, 'y', -.45, .02], [15, 'y', -1.35, .03], [15, 'z', .45, .02]]);
   compose('genou', 'attente', 'attente', [[1, 'y', .20, .03], [4, 'y', .50, .05], [21, 'y', 1.68, 0], [25, 'y', 1.68, 0], [22, 'y', 1.0, 0], [26, 'y', 1.0, 0]]);
-  /* la joie, bras bien levés : deux poings au ciel, un poing qui frappe l'air, bras ouverts ; la glissade du buteur sur les genoux */
-  compose('hourra', 'joie4', 'debout', [[7, 'x', 2.55, .16], [14, 'x', -2.55, .16], [8, 'x', .30, .12], [15, 'x', -.30, .12], [4, 'y', -.16, .05]]);
+  /* règle : jamais un bras raide en diagonale, main plate. Les coudes sont pliés, les poings fermés ou les mains au-dessus de la tête. La joie, bras bien levés : deux poings au ciel, un poing qui frappe l'air, bras ouverts ; la glissade du buteur sur les genoux */
+  compose('hourra', 'joie4', 'debout', [[7, 'x', 2.30, .14], [14, 'x', -2.30, .14], [8, 'x', .78, .16], [15, 'x', -.78, .16], [4, 'y', -.16, .05]]);
   compose('poing', 'joie5', 'debout', [[7, 'x', 2.70, .30], [8, 'x', .55, .35], [14, 'x', -.70, .12], [15, 'x', -1.10, .2], [4, 'y', -.12, .05]]);
-  compose('ouvert', 'joie3', 'debout', [[7, 'x', 2.05, .14], [14, 'x', -2.05, .14], [8, 'x', .12, .08], [15, 'x', -.12, .08], [4, 'y', -.18, .05]]);
+  compose('ouvert', 'joie3', 'debout', [[7, 'x', 1.72, .10], [14, 'x', -1.78, .10], [8, 'x', 1.38, .14], [15, 'x', -1.30, .14], [4, 'y', -.20, .05]]);
   compose('glisse', 'attente', 'attente', [[1, 'y', -.10, .02], [4, 'y', -.26, .04], [21, 'y', 1.68, 0], [25, 'y', 1.68, 0], [22, 'y', 1.0, 0], [26, 'y', 1.0, 0], [7, 'x', 2.20, .08], [14, 'x', -2.20, .08]]);
   /* la fête du premier rang : une écharpe tendue, un téléphone levé, les mains sur la tête, un bras autour du voisin, un cri tourné vers lui */
   const FERME = (g, d) => [...(g ? [[11, 'lz', g, .05], [12, 'lz', g, .05], [10, 'lz', g * .5, .03]] : []), ...(d ? [[18, 'lz', d, .05], [19, 'lz', d, .05], [17, 'lz', d * .5, .03]] : [])];
-  for (const g of gestes) if (g.nom === 'hourra') g.tours.push(...FERME(1.35, 1.35)); else if (g.nom === 'poing') g.tours.push(...FERME(1.4, 1.2));
-  /* mains ouvertes : bras en V, ou applaudir au-dessus de la tête */
-  compose('paumes', 'joie4', 'debout', [[7, 'x', 2.36, .13], [14, 'x', -2.40, .15], [8, 'x', .20, .14], [15, 'x', -.24, .12], [4, 'y', -.18, .05]]);
+  for (const g of gestes) if (g.nom === 'hourra' || g.nom === 'ouvert') g.tours.push(...FERME(1.35, 1.35)); else if (g.nom === 'poing') g.tours.push(...FERME(1.4, 1.2));
+  /* mains ouvertes, coudes pliés, avant-bras droits ; ou applaudir au-dessus de la tête */
+  compose('paumes', 'joie4', 'debout', [[7, 'x', 2.02, .10], [14, 'x', -2.08, .12], [8, 'x', 1.10, .20], [15, 'x', -1.02, .20], [4, 'y', -.18, .05], ...FERME(.42, .42)]);
   compose('claque', 'joie5', 'debout', [[7, 'x', 2.52, .05], [14, 'x', -2.52, .05], [8, 'x', .84, .26], [15, 'x', -.84, .26], [4, 'y', -.14, .05]]);
   compose('echarpe', 'joie4', 'debout', [[7, 'x', 2.30, .08], [8, 'x', .55, .05], [14, 'x', -2.30, .08], [15, 'x', -.55, .05], [4, 'y', -.20, .05], ...FERME(1.4, 1.4)]);
   compose('filme', 'debout', 'debout', [[7, 'y', -1.75, .03], [7, 'x', .20, .02], [8, 'y', -.75, .03], [14, 'x', -.25, .05], [15, 'y', -.55, .04], [4, 'y', -.10, .03], ...FERME(.62, .4)]);
   compose('mains', 'joie5', 'debout', [[7, 'x', 2.10, .03], [8, 'x', 2.62, .03], [14, 'x', -2.10, .03], [15, 'x', -2.62, .03], [7, 'y', .16, .02], [14, 'y', .16, .02], [4, 'y', .06, .05]]);
-  compose('accolade', 'joie4', 'debout', [[7, 'x', 1.35, .05], [8, 'x', -.12, .04], [8, 'z', -.35, .03], [14, 'x', -2.60, .20], [15, 'x', -.35, .15], [4, 'z', .40, .10], ...FERME(.4, 1.4)]);
-  compose('accolade2', 'joie4', 'debout', [[14, 'x', -1.35, .05], [15, 'x', .12, .04], [15, 'z', .35, .03], [7, 'x', 2.60, .20], [8, 'x', .35, .15], [4, 'z', -.40, .10], ...FERME(1.4, .4)]);
+  compose('accolade', 'joie4', 'debout', [[7, 'x', 1.35, .05], [8, 'x', -.12, .04], [8, 'z', -.35, .03], [14, 'x', -2.25, .16], [15, 'x', -.92, .18], [4, 'z', .40, .10], ...FERME(.4, 1.4)]);
+  compose('accolade2', 'joie4', 'debout', [[14, 'x', -1.35, .05], [15, 'x', .12, .04], [15, 'z', .35, .03], [7, 'x', 2.25, .16], [8, 'x', .92, .18], [4, 'z', -.40, .10], ...FERME(1.4, .4)]);
   compose('melee', 'joie4', 'debout', [[7, 'x', 1.42, .05], [8, 'x', -.10, .04], [8, 'z', -.30, .03], [14, 'x', -1.42, .05], [15, 'x', .10, .04], [15, 'z', .30, .03], [4, 'y', -.14, .08], ...FERME(.4, .4)]);
   /* sur le terrain, sans ballon : fléchi, prêt à partir ; ou les mains sur les hanches */
   compose('pret', 'attente', 'attente', [[1, 'y', .26, .03], [4, 'y', -.24, .04], [7, 'x', .34, .05], [14, 'x', -.34, .05], [7, 'y', -.25, .08], [14, 'y', -.25, -.08], [8, 'y', -.80, .10], [15, 'y', -.80, -.10], [20, 'y', -.50, .03], [21, 'y', .92, .03], [22, 'y', -.42, 0], [24, 'y', -.42, -.03], [25, 'y', .84, -.03], [26, 'y', -.42, 0], [20, 'x', .12, 0], [24, 'x', -.12, 0], ...FERME(.7, .7)], .085);
@@ -54,7 +54,7 @@ compose('assis11', 'assis3', 'attente', [[1, 'y', -.17, .02], [4, 'z', -.35, .10
   compose('accroupi', 'attente', 'attente', [[20, 'y', -1.72, 0], [24, 'y', -1.72, 0], [21, 'y', 2.10, 0], [25, 'y', 2.10, 0], [22, 'y', -.38, 0], [26, 'y', -.38, 0], [20, 'x', .16, 0], [24, 'x', -.16, 0], [1, 'y', .52, .02], [4, 'y', .42, .06], [7, 'y', -1.00, .02], [14, 'y', -1.00, .02], [8, 'y', -.80, .02], [15, 'y', -.80, .02]], .47);
   compose('proteste', 'attente', 'attente', [[7, 'x', 1.02, .10], [14, 'x', -1.02, .10], [7, 'y', -.42, .06], [14, 'y', -.42, .06], [8, 'y', -.72, .10], [15, 'y', -.72, .10], [4, 'y', -.14, .06], [1, 'y', -.06, .02]]);
   compose('designe', 'attente', 'attente', [[14, 'y', -1.52, .02], [15, 'y', -.10, .02], [7, 'x', .10, .02], [4, 'y', .04, .03]]); /* l'arbitre montre le rond central */
-  compose('porte', 'joie4', 'debout', [[20, 'y', -1.15, .04], [24, 'y', -1.15, .04], [20, 'x', .42, 0], [24, 'x', -.42, 0], [21, 'y', 1.55, .04], [25, 'y', 1.55, .04], [1, 'y', .24, .04], [7, 'y', -1.30, .04], [8, 'y', -.70, .04], [14, 'x', -2.60, .18], [15, 'x', -.40, .15], [4, 'y', -.20, .08], ...FERME(.4, 1.4)]);
+  compose('porte', 'joie4', 'debout', [[20, 'y', -1.15, .04], [24, 'y', -1.15, .04], [20, 'x', .42, 0], [24, 'x', -.42, 0], [21, 'y', 1.55, .04], [25, 'y', 1.55, .04], [1, 'y', .24, .04], [7, 'y', -1.30, .04], [8, 'y', -.70, .04], [14, 'x', -2.25, .16], [15, 'x', -.92, .18], [4, 'y', -.20, .08], ...FERME(.4, 1.4)]);
   compose('hanches', 'attente', 'attente', [[7, 'x', .78, .02], [14, 'x', -.78, .02], [7, 'y', .22, .02], [14, 'y', .22, .02], [8, 'x', -1.55, .02], [15, 'x', 1.55, .02], [8, 'y', -.42, .02], [15, 'y', -.42, .02], [4, 'y', .16, .06], ...FERME(.6, .6)]);
   compose('cri', 'joie5', 'debout', [[1, 'z', -.45, .05], [4, 'z', -.55, .08], [14, 'y', -.70, .22], [15, 'y', -1.75, .20], [7, 'x', .80, .10], [8, 'y', -.90, .12], [4, 'y', -.12, .06], ...FERME(1.3, 1.4)]);
   /* vraiment assis : cuisses à plat, tibias droits, pieds à plat ; chacun place ses jambes à sa façon, sans toucher le siège de devant */

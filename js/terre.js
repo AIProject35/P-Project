@@ -5,10 +5,10 @@ const P = (() => { const a = 48.86 * Math.PI / 180, b = 2.35 * Math.PI / 180; re
 const mel = (a, b, k) => a + (b - a) * k;
 
 export function terre(tex) {
-  const V = n => ({ value: new T.Vector3() }), u = { uP: V(), uD: V(), uX: V(), uY: V(), uS: { value: S }, uNuit: { value: tex.terreNuit }, uJourT: { value: tex.terreJour }, uRel: { value: tex.terreRelief }, uT: U.uT, uPx: { value: .001 }, uForce: { value: 1 } };
-  const m = new T.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, uniforms: u, vertexShader: 'varying vec2 v; void main() { v = position.xy; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: sur(/* glsl */`
+  const V = n => ({ value: new T.Vector3() }), u = { uP: V(), uD: V(), uX: V(), uY: V(), uS: { value: S }, uNuit: { value: tex.terreNuit }, uJourT: { value: tex.terreJour }, uRel: { value: tex.terreRelief }, uT: U.uT, uPx: { value: .001 }, uForce: { value: 1 }, uFondu: { value: 1 } };
+  const m = new T.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, transparent: true, uniforms: u, vertexShader: 'varying vec2 v; void main() { v = position.xy; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: sur(/* glsl */`
     #define ca(x) ((x) * (x))
-    varying vec2 v; uniform vec3 uP, uD, uX, uY, uS; uniform sampler2D uNuit, uJourT, uRel; uniform float uT, uPx, uForce;
+    varying vec2 v; uniform vec3 uP, uD, uX, uY, uS; uniform sampler2D uNuit, uJourT, uRel; uniform float uT, uPx, uForce, uFondu;
     const float HS = .0030, HM = .0016, HAUT = 1.021; const vec3 BR = vec3(16., 37., 88.), BM = vec3(34.);
     float h2(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
     float bruit(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1., 0.)), f.x), mix(h2(i + vec2(0., 1.)), h2(i + 1.), f.x), f.y); }
@@ -29,7 +29,7 @@ export function terre(tex) {
         float nuit = smoothstep(.02, -.14, cs); c += mix(vec3(1., .47, .14), vec3(1., .80, .54), smoothstep(.0, .8, l)) * l * cel * 3.9 * nuit * (1. - nu * .86);
         vec3 cn = vec3(.92) * (so * (max(cs, 0.) * .8 + .16 * smoothstep(-.02, .10, cs)) * 9. + ciel * mix(2.1, 6.5, pre)) + vec3(1., .60, .28) * textureLod(uNuit, uv, 5.).r * .10 * nuit; c = mix(c, cn, nu * .82);
       } else { float m = dot(d, uS); c += vec3(.75, .85, 1.) * etoiles(d) * smoothstep(.12, .55, acos(clamp(m, -1., 1.))); float vl = bruit(d.xy * 5. + d.z * 3.) * bruit(d.yz * 9.); c += vec3(.012, .014, .024) * vl; float g = length(o + d * max(-dot(o, d), 0.)) - 1.; c += vec3(.010, .030, .018) * exp(-ca((g - .0145) / .0022)); c += vec3(1., .93, .80) * 95. * smoothstep(.0068, .0050, acos(min(m, 1.))); }
-      c = c * tr + at * uForce; float a = acos(clamp(dot(d, uS), -1., 1.)); vec2 As = cogne(o, uS, 1.0015); float vue = As.y > 0. && As.x < 1e8 && As.x > 0. ? 0. : 1.; c += vec3(1., .62, .28) * vue * (.020 / (a * a * 60. + .012) * .10 + exp(-a * 7.) * .05); gl_FragColor = vec4(min(c, vec3(60.)), 1.); }`) });
+      c = c * tr + at * uForce; float a = acos(clamp(dot(d, uS), -1., 1.)); vec2 As = cogne(o, uS, 1.0015); float vue = As.y > 0. && As.x < 1e8 && As.x > 0. ? 0. : 1.; c += vec3(1., .62, .28) * vue * (.020 / (a * a * 60. + .012) * .10 + exp(-a * 7.) * .05); gl_FragColor = vec4(min(c, vec3(60.)), uFondu); }`) });
   const q = new T.Mesh(new T.PlaneGeometry(2, 2), m), scene = new T.Scene(); q.frustumCulled = false; scene.add(q);
   const C = new T.Vector3(), F = new T.Vector3(), R = new T.Vector3(), Uh = new T.Vector3(), av = new T.Vector3(), D = Math.PI / 180;
   /* k : 0 en orbite, 1 au ras des nuages ; dec : décalage de l'image vers le haut, en fraction de l'écran ; tete : le regard */
