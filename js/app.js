@@ -126,7 +126,8 @@ function poseMontee(k) {
   const S = poseSiege(0), e = oeilSiege(); marche = 0;
   if (k < .22) { const a = poseBloc(), s = k / .22, u = s * s * .84, but = [e.x, e.y, e.z - .3], p = a.p.map((x, i) => mel(x, but[i], u)), v = vers(p, but, a.fov), w = lisse(clamp(s * 1.6)); return { p, yaw: a.yaw + ecart(a.yaw, v.yaw) * w, pit: mel(a.pit, v.pit, w), fov: a.fov } }
   const t = clamp((k - .245) / .625), s = 1 - (1 - t) ** 1.4, x = mel(DEPART, 0, s), pas = (x - DEPART) / .62 * PI, vif = 1 - rampe(t, .80, 1), ax = axeMontee(), cy = Math.cos(ax), sy = Math.sin(ax), y = Math.sin(pas) * .030 * vif, z = sol(x) + mel(1.64, 1.55, s) + Math.abs(Math.cos(pas)) * .034 * vif - .034 * vif; marche = { x, n: Math.floor(pas / PI) };
-  return { p: [e.x + cy * x - sy * y, e.y + sy * x + cy * y, e.z + z], yaw: ax + ecart(ax, S.yaw) * lisse(clamp((t - .62) / .38)) + Math.sin(pas) * .007 * vif, pit: mel(.225, S.pit, lisse(clamp(t * 1.12))), fov: mel(portrait ? 62 : 50, S.fov, lisse(t)) };
+  /* on débouche debout : la pelouse par-dessus les dossiers, puis on s'assoit */ const debout = .52 * lisse(rampe(t, .30, .62)) * (1 - lisse(rampe(t, .84, 1)));
+  return { p: [e.x + cy * x - sy * y, e.y + sy * x + cy * y, e.z + z + debout], yaw: ax + ecart(ax, S.yaw) * lisse(clamp((t - .62) / .38)) + Math.sin(pas) * .007 * vif, pit: mel(.225, S.pit, lisse(clamp(t * 1.12))), fov: mel(portrait ? 62 : 50, S.fov, lisse(t)) };
 }
 function poseVoulue(q) {
   if (q < 1) { const u = Math.max(-.13, (q - ESPACE) / (1 - ESPACE)), fin = poseStade(); if (u >= 1) return fin; const v = [1, 2, 3, 4, 5, 6, 7].map(j => hermite(CIEL, Math.min(u, .88), j)), re = portrait ? 1 + .24 * rampe(u, .70, .84) : 1, a = vers([v[0] * re, v[3 + 1] + (v[1] - v[4]) * re, v[2] * re], [v[3], v[4], v[5] + (portrait ? 20 * rampe(u, .74, .86) : 0)], v[6] * (portrait ? 1.12 : 1)); return u < .78 ? a : meler(a, fin, lisse(clamp((u - .78) / .22))) }
