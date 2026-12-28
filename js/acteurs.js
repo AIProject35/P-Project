@@ -29,12 +29,12 @@ compose('assis11', 'assis3', 'attente', [[1, 'y', -.17, .02], [4, 'z', -.35, .10
   compose('vol', 'course', 'course', [[1, 'y', .14, .04], [1, 'x', .10, .08], [7, 'x', 2.55, .24], [8, 'x', .35, .10], [14, 'x', -1.05, .28], [15, 'x', -.75, .20], [4, 'y', -.34, .05]]);
   /* après le but : mains sur la tête, ou à genoux */
   compose('depit', 'attente', 'debout', [[4, 'y', .32, .05], [7, 'y', -.45, .02], [8, 'y', -1.35, .03], [8, 'z', -.45, .02], [14, 'y', -.45, .02], [15, 'y', -1.35, .03], [15, 'z', .45, .02]]);
-  compose('genou', 'attente', 'attente', [[1, 'y', .20, .03], [4, 'y', .50, .05], [21, 'y', 1.42, 0], [25, 'y', 1.42, 0]]);
+  compose('genou', 'attente', 'attente', [[1, 'y', .20, .03], [4, 'y', .50, .05], [21, 'y', 1.68, 0], [25, 'y', 1.68, 0], [22, 'y', 1.0, 0], [26, 'y', 1.0, 0]]);
   /* la joie, bras bien levés : deux poings au ciel, un poing qui frappe l'air, bras ouverts ; la glissade du buteur sur les genoux */
   compose('hourra', 'joie4', 'debout', [[7, 'x', 2.55, .16], [14, 'x', -2.55, .16], [8, 'x', .30, .12], [15, 'x', -.30, .12], [4, 'y', -.16, .05]]);
   compose('poing', 'joie5', 'debout', [[7, 'x', 2.70, .30], [8, 'x', .55, .35], [14, 'x', -.70, .12], [15, 'x', -1.10, .2], [4, 'y', -.12, .05]]);
   compose('ouvert', 'joie3', 'debout', [[7, 'x', 2.05, .14], [14, 'x', -2.05, .14], [8, 'x', .12, .08], [15, 'x', -.12, .08], [4, 'y', -.18, .05]]);
-  compose('glisse', 'attente', 'attente', [[1, 'y', -.10, .02], [4, 'y', -.26, .04], [21, 'y', 1.42, 0], [25, 'y', 1.42, 0], [7, 'x', 2.20, .08], [14, 'x', -2.20, .08]]);
+  compose('glisse', 'attente', 'attente', [[1, 'y', -.10, .02], [4, 'y', -.26, .04], [21, 'y', 1.68, 0], [25, 'y', 1.68, 0], [22, 'y', 1.0, 0], [26, 'y', 1.0, 0], [7, 'x', 2.20, .08], [14, 'x', -2.20, .08]]);
   /* la fête du premier rang : une écharpe tendue, un téléphone levé, les mains sur la tête, un bras autour du voisin, un cri tourné vers lui */
   const FERME = (g, d) => [...(g ? [[11, 'lz', g, .05], [12, 'lz', g, .05], [10, 'lz', g * .5, .03]] : []), ...(d ? [[18, 'lz', d, .05], [19, 'lz', d, .05], [17, 'lz', d * .5, .03]] : [])];
   for (const g of gestes) if (g.nom === 'hourra') g.tours.push(...FERME(1.35, 1.35)); else if (g.nom === 'poing') g.tours.push(...FERME(1.4, 1.2));
