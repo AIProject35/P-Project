@@ -104,28 +104,28 @@ Le client a ajouté : « la descente du ciel au stade n’est pas propre et va t
 À confirmer sur le vrai téléphone.
 
 
-## Notes, tours 3 à 27 (un juge neuf à chaque tour, sur les images seulement, sans connaître les notes d’avant)
+## Notes, tours 3 à 28 (un juge neuf à chaque tour, sur les images seulement, sans connaître les notes d’avant)
 
 En gras : 8,5 atteint.
 
-| Catégorie | Tour 3 | Tour 4 | Tour 5 | Tour 6 | Tour 7 | Tour 8 | Tour 9 | Tour 10 | Tour 11 | Tour 12 | Tour 13 | Tour 14 | Tour 15 | Tour 16 | Tour 17 | Tour 18 | Tour 19 | Tour 20 | Tour 21 | Tour 22 | Tour 23 | Tour 24 | Tour 25 | Tour 26 | Tour 27 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Ouverture | **8,75** | **8,5** | **8,5** | **8,5** | **8,75** | **8,75** | **8,75** | **9** | **9** | **9** | **9** | **8,75** | **9** | **9** | **9** | **8,75** | **8,75** | **9** | **9** | **8,75** | **9** | **8,75** | **9** | **9** | **9** |
-| Chute et nuages | 7,25 | 7,25 | 8 | 8 | 7,75 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | **8,5** | 8,25 | 8,25 | 8,25 | **8,5** | **8,5** | **8,5** | **8,5** | 8,25 | 8,25 | 8,25 | 8,25 | 8 | **8,75** | **8,75** |
-| Stade vu d’en haut | 8 | 8,25 | 8,25 | 8 | **8,5** | **8,5** | 8,25 | 8,25 | **8,75** | **8,5** | **8,75** | **8,5** | **8,75** | **9** | **8,5** | **8,5** | **8,75** | **8,5** | 8,25 | **8,5** | **8,5** | **8,5** | 8,25 | **8,75** | **8,5** |
-| Public | 7,5 | 7,25 | 7,25 | 7,5 | 7,75 | 8 | 8 | 8 | 8 | 8 | 8,25 | 8 | 8 | 8,25 | 8 | 8 | 8 | 8,25 | 8 | 8,25 | 8 | 8 | 7,5 | 7,5 | 7,75 |
-| Joueurs et match | 7,25 | 7,25 | 7 | 7,5 | 7,75 | 8 | 8 | 8 | 8 | 8,25 | 8,25 | 8 | 8 | 8,25 | 8 | 8 | 8 | 8 | 8 | 8,25 | 8,25 | 8 | 7 | 7,25 | 7,75 |
-| Matières et relief | 7,5 | 7,25 | 7,5 | 7,75 | 8 | 8,25 | 8 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | **8,5** | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 7,75 | 7,75 | 8 |
-| Lumière et couleurs | **8,5** | **8,5** | 8,25 | **8,5** | **8,5** | **8,75** | **8,5** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **8,75** | **8,5** | **8,75** |
-| Ombres et creux | 7,75 | 7,25 | 7,25 | 7,75 | 8,25 | 8 | 8 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8 | **8,5** | 8,25 | 8,25 | 8 | 7,75 | 8 |
-| Reflets, brume, halo, flou | **8,5** | 8,25 | 8,25 | **8,75** | **8,5** | **8,5** | **8,5** | **8,75** | **8,5** | **8,5** | **8,75** | **8,75** | **8,5** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,5** | **8,75** | **8,75** | **8,5** | **8,75** | **8,5** | **8,75** |
-| Ville, esplanade, voitures | 8 | 8 | 7,75 | 7,75 | 7,75 | 8,25 | 8,25 | 8,25 | 8,25 | **8,75** | 8,25 | 8,25 | **8,5** | **8,75** | **8,5** | 8,25 | **8,5** | **8,5** | 8,25 | 8,25 | **8,5** | 8,25 | **8,5** | 8,25 | 8,25 |
-| Émotion du but | 8,25 | **8,5** | 8 | 8,25 | **8,5** | **8,75** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,5** | **9** | **8,75** | **8,75** | **8,75** | **8,5** | **8,75** |
-| Interface | **8,75** | **8,75** | **8,75** | **8,5** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **9** | **8,75** | **8,75** | **9** | **9** | **9** | **8,75** | **8,75** | **8,75** | **8,75** | **9** | **9** | **8,75** | **9** | **9** | **9** |
-| Typographie et placement | 8,25 | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,75** | **8,5** | **8,75** | **8,5** | **8,5** | **8,75** | **8,5** | **8,5** | **8,75** | **8,5** | **8,5** | 8,25 | **8,75** | **8,75** | **8,5** | **8,75** | **8,75** | **8,75** |
-| Billet | 8,25 | 8,25 | **8,5** | 8 | **8,5** | **8,5** | 8 | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **8,75** | **9,25** | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **9** | **9** | **8,5** | **8,75** | **8,75** | **8,75** |
-| Clarté du parcours | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **9** | **9** | **9** | **8,75** | **8,5** | **9** | **9** | **8,75** | **9** | **9** | **8,75** | **9** | **9** | **9** |
-| **Note générale** | 8 | 8 | 8 | 8 | 8,25 | **8,5** | 8,25 | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | 8,25 | 8,25 | **8,5** |
+| Catégorie | Tour 3 | Tour 4 | Tour 5 | Tour 6 | Tour 7 | Tour 8 | Tour 9 | Tour 10 | Tour 11 | Tour 12 | Tour 13 | Tour 14 | Tour 15 | Tour 16 | Tour 17 | Tour 18 | Tour 19 | Tour 20 | Tour 21 | Tour 22 | Tour 23 | Tour 24 | Tour 25 | Tour 26 | Tour 27 | Tour 28 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Ouverture | **8,75** | **8,5** | **8,5** | **8,5** | **8,75** | **8,75** | **8,75** | **9** | **9** | **9** | **9** | **8,75** | **9** | **9** | **9** | **8,75** | **8,75** | **9** | **9** | **8,75** | **9** | **8,75** | **9** | **9** | **9** | **9** |
+| Chute et nuages | 7,25 | 7,25 | 8 | 8 | 7,75 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | **8,5** | 8,25 | 8,25 | 8,25 | **8,5** | **8,5** | **8,5** | **8,5** | 8,25 | 8,25 | 8,25 | 8,25 | 8 | **8,75** | **8,75** | **8,5** |
+| Stade vu d’en haut | 8 | 8,25 | 8,25 | 8 | **8,5** | **8,5** | 8,25 | 8,25 | **8,75** | **8,5** | **8,75** | **8,5** | **8,75** | **9** | **8,5** | **8,5** | **8,75** | **8,5** | 8,25 | **8,5** | **8,5** | **8,5** | 8,25 | **8,75** | **8,5** | **8,75** |
+| Public | 7,5 | 7,25 | 7,25 | 7,5 | 7,75 | 8 | 8 | 8 | 8 | 8 | 8,25 | 8 | 8 | 8,25 | 8 | 8 | 8 | 8,25 | 8 | 8,25 | 8 | 8 | 7,5 | 7,5 | 7,75 | 7,5 |
+| Joueurs et match | 7,25 | 7,25 | 7 | 7,5 | 7,75 | 8 | 8 | 8 | 8 | 8,25 | 8,25 | 8 | 8 | 8,25 | 8 | 8 | 8 | 8 | 8 | 8,25 | 8,25 | 8 | 7 | 7,25 | 7,75 | 7,25 |
+| Matières et relief | 7,5 | 7,25 | 7,5 | 7,75 | 8 | 8,25 | 8 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | **8,5** | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 7,75 | 7,75 | 8 | 8 |
+| Lumière et couleurs | **8,5** | **8,5** | 8,25 | **8,5** | **8,5** | **8,75** | **8,5** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **8,75** | **8,5** | **8,75** | **8,75** |
+| Ombres et creux | 7,75 | 7,25 | 7,25 | 7,75 | 8,25 | 8 | 8 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8 | **8,5** | 8,25 | 8,25 | 8 | 7,75 | 8 | 8 |
+| Reflets, brume, halo, flou | **8,5** | 8,25 | 8,25 | **8,75** | **8,5** | **8,5** | **8,5** | **8,75** | **8,5** | **8,5** | **8,75** | **8,75** | **8,5** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,5** | **8,75** | **8,75** | **8,5** | **8,75** | **8,5** | **8,75** | **8,75** |
+| Ville, esplanade, voitures | 8 | 8 | 7,75 | 7,75 | 7,75 | 8,25 | 8,25 | 8,25 | 8,25 | **8,75** | 8,25 | 8,25 | **8,5** | **8,75** | **8,5** | 8,25 | **8,5** | **8,5** | 8,25 | 8,25 | **8,5** | 8,25 | **8,5** | 8,25 | 8,25 | 8,25 |
+| Émotion du but | 8,25 | **8,5** | 8 | 8,25 | **8,5** | **8,75** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,5** | **9** | **8,75** | **8,75** | **8,75** | **8,5** | **8,75** | **8,5** |
+| Interface | **8,75** | **8,75** | **8,75** | **8,5** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **9** | **8,75** | **8,75** | **9** | **9** | **9** | **8,75** | **8,75** | **8,75** | **8,75** | **9** | **9** | **8,75** | **9** | **9** | **9** | **9** |
+| Typographie et placement | 8,25 | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,75** | **8,5** | **8,75** | **8,5** | **8,5** | **8,75** | **8,5** | **8,5** | **8,75** | **8,5** | **8,5** | 8,25 | **8,75** | **8,75** | **8,5** | **8,75** | **8,75** | **8,75** | **8,5** |
+| Billet | 8,25 | 8,25 | **8,5** | 8 | **8,5** | **8,5** | 8 | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **8,75** | **9,25** | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **9** | **9** | **8,5** | **8,75** | **8,75** | **8,75** | **8,5** |
+| Clarté du parcours | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **9** | **9** | **9** | **8,75** | **8,5** | **9** | **9** | **8,75** | **9** | **9** | **8,75** | **9** | **9** | **9** | **9** |
+| **Note générale** | 8 | 8 | 8 | 8 | 8,25 | **8,5** | 8,25 | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | 8,25 | 8,25 | **8,5** | 8,25 |
 
 ## Tours 16 à 24 : ce qui a changé
 
@@ -137,13 +137,29 @@ En gras : 8,5 atteint.
 - **Tour 24** : les coéquipiers courent vers le buteur puis l’entourent, personne ne se traverse ; plis sur les manches et contre-jour dès le tir ; creux sombres sous les sièges ; peau plus chaude ; étincelles longues et effilées ; anneau du toit vraiment rouge au but ; chiffres du billet mieux espacés.
 - **Défauts trouvés en cherchant qui dessine quel point de l’image** : une chaussure qui traversait le siège de devant, des photographes au flash trop haut, un numéro de maillot trop large pour sa case.
 
-## Tours 25 et 26 : ce qui a changé (après la deuxième vidéo de l’iPhone)
+## Tours 25 à 28 : ce qui a changé (après la deuxième vidéo de l’iPhone)
 
 - **Descente** : une seule évolution de couleur dans le nuage, de vrais lambeaux près de l’œil, le stade qui émerge de la vapeur vers 1 550 m, plus aucun trait à l’horizon.
 - **Escalier** : béton usé, bandes antidérapantes, on sort debout face à la pelouse, puis on s’assoit.
 - **Toit** : pétales en lames pliées, bord lumineux.
 - **Penalty** : les tribunes baissent la lumière et retiennent leur souffle, puis tout se rallume au but. Longue focale : le tireur est net, le fond et les défenseurs s’adoucissent. Vraies personnes derrière la cage, photographes assis avec appareil. Panneaux qui suivent le mur dans les angles. Ombre serrée sous le ballon. Plus aucune main collée à l’objectif au moment du but.
 - **Bassin** : le jet le plus proche ne ressemble plus à un fantôme.
+- **Public derrière le but** : les vraies personnes sont placées là où la caméra regarde (mesuré : qui est dans l’image, à quelle distance), et les silhouettes derrière ont la même teinte. Plus de couture.
+- **Téléphone** : tireur plus grand, but qui remplit la largeur, têtes du rang devant visibles une fois assis, numéros 105 et 108 à 110 lisibles.
+- **But** : un vrai cadre arrière tient le filet.
+- **Fleuve** : lisse vu du ciel, il reflète ses quais sans mouchetis.
+- **Escalier** : bandes antidérapantes lisibles ; le nom du site s’efface quand le panneau du bloc passe derrière lui.
+
+## Tour 29 : corrigé après la note du tour 28 (8,25 en général)
+- **Ballon** : il flottait à 4 cm de l’herbe (la caméra de l’écran géant changeait sa taille sans la rendre). Mesuré, corrigé : il touche le point de penalty.
+- **Ombres des joueurs** : une ombre nette sous chaque pied ; en l’air, une tache large et douce sous le gardien.
+- **Gardien** : de vrais gants, clairs et larges.
+- **Public derrière le but** : plus de flou de téléobjectif quand le ballon part, les visages ne trahissent plus l’image.
+- **Sortie de l’escalier** : on se redresse plus tôt, la pelouse apparaît avant les dossiers ; le voile laiteux est réduit.
+- **Ville** : toits plus clairs, reflets des quais irréguliers sur le fleuve.
+- **Numéros de blocs** plus grands, titre d’ouverture desserré.
+
+**Ce qui résiste (à dire franchement)** : le public et les joueurs vus de près plafonnent entre 7,5 et 8,25 depuis le tour 3. Ce sont de vrais modèles scannés, mais allégés pour tourner en direct sur un téléphone.
 
 Limite honnête : public, joueurs et matières tournent entre 8 et 8,25 depuis le tour 8 (une seule fois 8,5, pour les matières). Les personnages sont des modèles temps réel ; de tout près, l’œil voit encore la 3D. Les notes varient de 0,25 d’un juge à l’autre.
 
