@@ -17,6 +17,10 @@ export async function acteurs() {
   compose('assis9', 'assis3', 'assis3', [[1, 'z', -.42, .04], [4, 'z', -.55, .10], [1, 'y', .16, .02], [14, 'y', -.5, .12], [15, 'y', -.7, .2]]);
   compose('assis10', 'assis2', 'assis1', [[1, 'y', .40, .02], [1, 'z', .30, .03], [4, 'z', .45, .12], [4, 'y', -.25, .04]]);
 compose('assis11', 'assis3', 'attente', [[1, 'y', -.17, .02], [4, 'z', -.35, .10], [7, 'y', -.42, .02], [8, 'y', -.86, .02], [8, 'z', -1.25, .03], [14, 'y', -.50, .02], [15, 'y', -.92, .02], [15, 'z', 1.25, .03]]);
+  /* un bras levé vers le terrain ; les deux mains en porte-voix ; un coude au genou, tourné vers le voisin */
+  compose('assis12', 'assis1', 'debout', [[1, 'y', .10, .03], [7, 'x', 2.20, .16], [8, 'x', .35, .12], [14, 'y', -.36, .02], [15, 'y', -.34, .02], [4, 'y', -.20, .05]]);
+  compose('assis13', 'assis2', 'debout', [[1, 'y', .16, .02], [7, 'y', -.95, .03], [8, 'y', -1.55, .03], [8, 'z', -.55, .02], [14, 'y', -.95, .03], [15, 'y', -1.55, .03], [15, 'z', .55, .02], [4, 'y', -.10, .03]]);
+  compose('assis14', 'assis3', 'assis1', [[1, 'y', .42, .02], [1, 'z', -.34, .03], [4, 'z', -.50, .10], [4, 'y', -.40, .04], [14, 'y', -.62, .02], [15, 'y', -1.35, .04], [15, 'z', .45, .02]]);
   /* le buteur : il court, penché, un poing au ciel, l'autre bras ouvert et cassé */
   compose('vol', 'course', 'course', [[1, 'y', .14, .04], [1, 'x', .10, .08], [7, 'x', 2.55, .24], [8, 'x', .35, .10], [14, 'x', -1.05, .28], [15, 'x', -.75, .20], [4, 'y', -.34, .05]]);
   /* après le but : mains sur la tête, ou à genoux */
@@ -27,7 +31,7 @@ compose('assis11', 'assis3', 'attente', [[1, 'y', -.17, .02], [4, 'z', -.35, .10
   compose('poing', 'joie5', 'debout', [[7, 'x', 2.70, .30], [8, 'x', .55, .35], [14, 'x', -.70, .12], [15, 'x', -1.10, .2], [4, 'y', -.12, .05]]);
   compose('ouvert', 'joie3', 'debout', [[7, 'x', 2.05, .14], [14, 'x', -2.05, .14], [8, 'x', .12, .08], [15, 'x', -.12, .08], [4, 'y', -.18, .05]]);
   compose('glisse', 'attente', 'attente', [[1, 'y', -.10, .02], [4, 'y', -.26, .04], [21, 'y', 1.42, 0], [25, 'y', 1.42, 0], [7, 'x', 2.20, .08], [14, 'x', -2.20, .08]]);
-  const PUBLIC = ['assis1', 'assis2', 'assis3', 'assisbravo', 'bravo', 'debout', 'joie1', 'joie2', 'joie3', 'joie4', 'joie5', 'marche', 'assis4', 'assis5', 'assis6', 'assis7', 'assis8', 'assis9', 'assis10', 'assis11', 'hourra', 'poing', 'ouvert'], JEU = ['attente', 'marche', 'trot', 'course', 'tir', 'plongeon', 'joie1', 'joie2', 'joie3', 'joie4', 'joie5', 'bravo', 'vol', 'depit', 'genou', 'hourra', 'poing', 'ouvert', 'glisse'];
+  const PUBLIC = ['assis1', 'assis2', 'assis3', 'assisbravo', 'bravo', 'debout', 'joie1', 'joie2', 'joie3', 'joie4', 'joie5', 'marche', 'assis4', 'assis5', 'assis6', 'assis7', 'assis8', 'assis9', 'assis10', 'assis11', 'assis12', 'assis13', 'assis14', 'hourra', 'poing', 'ouvert'], JEU = ['attente', 'marche', 'trot', 'course', 'tir', 'plongeon', 'joie1', 'joie2', 'joie3', 'joie4', 'joie5', 'bravo', 'vol', 'depit', 'genou', 'hourra', 'poing', 'ouvert', 'glisse'];
   let nb = 0; const gens = d.gens.map((g, i) => { const base = {}; for (const c of g.joueur ? JEU : PUBLIC) base[c] = nb++; return { ...g, i, base } });
   const L = NO * 3 * 2, H = Math.ceil(nb / 2) * NI, D = new Float32Array(L * H * 4), rep = new Float32Array(NO * 12), ri = new Float32Array(NO * 12), loc = new Float32Array(NO * 12), G = new Float32Array(NO * 12), t = new Float32Array(12), S = new Float32Array(12);
   for (const g of gens) { const R = new Float32Array(bin, g.rep, NO * 7); for (let b = 0; b < NO; b++) { m4(...R.subarray(b * 7, b * 7 + 7), rep, b * 12); inv(rep, b * 12, ri, b * 12) } for (let b = 0; b < NO; b++) if (d.parent[b] >= 0) mul(ri, d.parent[b] * 12, rep, b * 12, loc, b * 12);

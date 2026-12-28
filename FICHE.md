@@ -59,6 +59,29 @@ Notes d'un juge qui n'a pas travaillé sur le site, à partir des images seuleme
 | 18 | Le son | 0 | fait | Vent, foule, tambour, sifflet, clameur. À écouter par le client |
 | | **Note générale** | **5,3** | **7,5** | |
 
+## Notes, tours 3 à 9 (un juge neuf à chaque tour, sur les images seulement, sans connaître les notes d’avant)
+
+En gras : 8,5 atteint.
+
+| Catégorie | Tour 3 | Tour 4 | Tour 5 | Tour 6 | Tour 7 | Tour 8 | Tour 9 |
+|---|---|---|---|---|---|---|---|
+| Ouverture | **8,75** | **8,5** | **8,5** | **8,5** | **8,75** | **8,75** | **8,75** |
+| Chute et nuages | 7,25 | 7,25 | 8 | 8 | 7,75 | 8,25 | 8,25 |
+| Stade vu d’en haut | 8 | 8,25 | 8,25 | 8 | **8,5** | **8,5** | 8,25 |
+| Public | 7,5 | 7,25 | 7,25 | 7,5 | 7,75 | 8 | 8 |
+| Joueurs et match | 7,25 | 7,25 | 7 | 7,5 | 7,75 | 8 | 8 |
+| Matières et relief | 7,5 | 7,25 | 7,5 | 7,75 | 8 | 8,25 | 8 |
+| Lumière et couleurs | **8,5** | **8,5** | 8,25 | **8,5** | **8,5** | **8,75** | **8,5** |
+| Ombres et creux | 7,75 | 7,25 | 7,25 | 7,75 | 8,25 | 8 | 8 |
+| Reflets, brume, halo, flou | **8,5** | 8,25 | 8,25 | **8,75** | **8,5** | **8,5** | **8,5** |
+| Ville, esplanade, voitures | 8 | 8 | 7,75 | 7,75 | 7,75 | 8,25 | 8,25 |
+| Émotion du but | 8,25 | **8,5** | 8 | 8,25 | **8,5** | **8,75** | **8,75** |
+| Interface | **8,75** | **8,75** | **8,75** | **8,5** | **8,75** | **8,75** | **8,75** |
+| Typographie et placement | 8,25 | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** |
+| Billet | 8,25 | 8,25 | **8,5** | 8 | **8,5** | **8,5** | 8 |
+| Clarté du parcours | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** |
+| **Note générale** | 8 | 8 | 8 | 8 | 8,25 | **8,5** | 8,25 |
+
 ## Tout ce que je peux améliorer
 
 ### Ouverture et chute
