@@ -10,7 +10,7 @@ export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lisse = t
 export const mobile = matchMedia('(max-width: 760px), (max-aspect-ratio: 9/10)').matches, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // uniformes partagés par toutes les matières
-export const U = { uT: { value: 0 }, uJour: { value: 1 }, uB: { value: new Float32Array(48).fill(1) }, uJoie: { value: 0 }, uOeil: { value: new T.Vector3() }, uCentre: { value: new T.Vector3(0, 0, 1e5) }, uRayon: { value: 0 }, uForme: { value: new T.Vector3(1, 1, 1) }, uBord: { value: 0 }, uRouge: { value: 0 }, uOuv: { value: 0 }, uScn: { value: 0 }, uBal: { value: new T.Vector3() }, uCle: { value: new T.Vector3(-46, -30, 38) }, uOmb: { value: null }, uOmbM: { value: new T.Matrix4() }, uOmbK: { value: 0 }, uOmbL: { value: new T.Vector2(.02, 140) } };
+export const U = { uT: { value: 0 }, uJour: { value: 1 }, uB: { value: new Float32Array(48).fill(1) }, uJoie: { value: 0 }, uOeil: { value: new T.Vector3() }, uCentre: { value: new T.Vector3(0, 0, 1e5) }, uRayon: { value: 0 }, uForme: { value: new T.Vector3(1, 1, 1) }, uBord: { value: 0 }, uSouffle: { value: 0 }, uAttend: { value: 0 }, uRouge: { value: 0 }, uOuv: { value: 0 }, uScn: { value: 0 }, uBal: { value: new T.Vector3() }, uCle: { value: new T.Vector3(-46, -30, 38) }, uOmb: { value: null }, uOmbM: { value: new T.Matrix4() }, uOmbK: { value: 0 }, uOmbL: { value: new T.Vector2(.02, 140) } };
 
 // heure bleue : la braise du couchant vient de l'ouest ; le projecteur principal (uCle) est choisi à contre-jour du spectateur
 const SOIR = /* glsl */`
@@ -19,7 +19,7 @@ float hb(vec2 i) { return fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5453); }
 float bruit(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hb(i), hb(i + vec2(1., 0.)), f.x), mix(hb(i + vec2(0., 1.)), hb(i + 1.), f.x), f.y); }
 float nuage(vec2 p) { return bruit(p) * .53 + bruit(p * 2.1 + 7.) * .30 + bruit(p * 4.3 + 3.) * .17; }`;
 export const LUM = SOIR + /* glsl */`
-uniform float uJour, uRouge, uScn; /* uScn : on choisit son siège, un seul projecteur domine */ uniform vec3 uCle, uOeil;
+uniform float uJour, uRouge, uScn, uSouffle; /* uScn : on choisit son siège, un seul projecteur domine */ uniform vec3 uCle, uOeil;
 /* la cuvette a de la profondeur : le bas des gradins prend la lumière, le fond sous le balcon et les derniers rangs s’assombrissent */ float gradin(vec3 p) { float e = length(max(abs(p.xy) - vec2(22., 40.5), 0.)) - 20., bas = step(p.z, 13.6), k = mix(1. - .40 * smoothstep(22., 41., e), 1.10 - .66 * smoothstep(4., 18.5, e), bas); k = mix(1., k, smoothstep(-.5, 1.5, e) * step(p.z, 35.)); return mix(k, 1., max(.85 * uScn, smoothstep(26., 9., distance(uOeil, p)))); }
 float projo(vec3 p, vec3 n, vec3 L, float w) { vec3 d = L - p; float r2 = dot(d, d); return max(dot(n, d) * inversesqrt(r2) * (1. - w) + w, 0.) / (1. + r2 / 3000.); }
 vec3 eclaireS(vec3 p, vec3 n, float s) {
@@ -38,7 +38,9 @@ vec3 eclaire(vec3 p, vec3 n) { return eclaireS(p, n, 1.); }
 float pic(vec3 n, vec3 v, vec3 l, float a) { vec3 h = normalize(v + l); float q = max(dot(n, h), 0.), d = q * q * (a * a - 1.) + 1.; return a * a / (12.57 * d * d) * smoothstep(0., .2, dot(n, l)); }
 vec3 eclat(vec3 p, vec3 n, vec3 v, float ru, float s) { float a = ru * ru, k = 0.; vec3 d = uCle - p; k += 1.35 * s * pic(n, v, normalize(d), a); d = vec3(uCle.x, -uCle.y, 38.) - p; k += .8 * pic(n, v, normalize(d), a); d = vec3(-uCle.x, uCle.y, 38.) - p; k += .5 * pic(n, v, normalize(d), a); d = vec3(-uCle.xy, 38.) - p; k += .5 * pic(n, v, normalize(d), a); return (vec3(1., .97, .93) * k + vec3(1., .10, .04) * uRouge * .3 * pic(n, v, normalize(vec3(0., sign(p.y) * 66., 14.) - p), max(a, .1))) * uJour; }
 // l'air du stade : plus c'est loin, plus c'est pâle
-vec3 air(vec3 c, vec3 p) { float d = distance(p, uOeil) * min(1., 46. / max(uOeil.z, 1.)), k = (1. - exp(-d / 560.)) * .92; return mix(c, (vec3(.105, .135, .20) * (.75 + .5 * smoothstep(0., 30., p.z)) + vec3(.55, .03, .015) * uRouge) * uJour, k); }`;
+/* le stade retient son souffle : avant le penalty, les tribunes s'éteignent doucement, la pelouse reste allumée */
+float souffle(vec3 p) { return 1. - .56 * uSouffle * smoothstep(-.5, 7., max(abs(p.x) - 40., abs(p.y) - 58.)); }
+vec3 air(vec3 c, vec3 p) { c *= souffle(p); float d = distance(p, uOeil) * min(1., 46. / max(uOeil.z, 1.)), k = (1. - exp(-d / 560.)) * .92; return mix(c, (vec3(.105, .135, .20) * (.75 + .5 * smoothstep(0., 30., p.z)) + vec3(.55, .03, .015) * uRouge) * uJour, k); }`;
 // vraies ombres du projecteur principal : nettes au contact, plus douces en s'éloignant
 export const OMBRE = /* glsl */`
 // relief tiré de la matière elle-même
