@@ -2,7 +2,7 @@
 import { T, octets } from './monde.js';
 
 export async function acteurs() {
-  const [bin, d] = await Promise.all([octets('gens'), fetch('assets/gens.json').then(r => r.json())]), NO = d.os, NI = d.ni, clip = Object.fromEntries(d.gestes.map((g, i) => [g.nom, i]));
+  const [bin, d, moy] = await Promise.all([octets('gens'), fetch('assets/gens.json').then(r => r.json()), octets('gens-moyen')]), NO = d.os, NI = d.ni, clip = Object.fromEntries(d.gestes.map((g, i) => [g.nom, i]));
   const gestes = d.gestes.map(g => ({ ...g, Q: new Int16Array(bin, g.q, NI * NO * 4), P: new Float32Array(bin, g.p, NI * 3) }));
   const m4 = (x, y, z, w, a, b, c, o, i) => { const l = 1 / Math.hypot(x, y, z, w); x *= l; y *= l; z *= l; w *= l; o[i] = 1 - 2 * (y * y + z * z); o[i + 1] = 2 * (x * y - z * w); o[i + 2] = 2 * (x * z + y * w); o[i + 3] = a; o[i + 4] = 2 * (x * y + z * w); o[i + 5] = 1 - 2 * (x * x + z * z); o[i + 6] = 2 * (y * z - x * w); o[i + 7] = b; o[i + 8] = 2 * (x * z - y * w); o[i + 9] = 2 * (y * z + x * w); o[i + 10] = 1 - 2 * (x * x + y * y); o[i + 11] = c };
   const mul = (A, a, B, b, O, o) => { for (let r = 0; r < 3; r++) { const x = A[a + r * 4], y = A[a + r * 4 + 1], z = A[a + r * 4 + 2]; for (let c = 0; c < 4; c++) O[o + r * 4 + c] = x * B[b + c] + y * B[b + 4 + c] + z * B[b + 8 + c] + (c === 3 ? A[a + r * 4 + 3] : 0) } };
@@ -51,7 +51,9 @@ compose('assis11', 'assis3', 'attente', [[1, 'y', -.17, .02], [4, 'z', -.35, .10
     const T = v + g.length * nb, S = new Float32Array(T), j = (a, w) => { const r = new a.constructor(T * w); r.set(a); for (let c = 0; c < nb; c++) g.forEach((i, m) => { for (let q = 0; q < w; q++) r[(v + c * g.length + m) * w + q] = a[i * w + q] }); return r }, J = Array.from(I); for (let c = 0; c < nb; c++) { S.fill((c + 1) / nb, v + c * g.length, v + (c + 1) * g.length); F.forEach(i => J.push(v + c * g.length + i)) } return { v: T, V: j(V, 3), N: j(N, 3), Uv: j(Uv, 2), M: j(M, 2), B: j(B, 4), W: j(W, 4), I: new Uint16Array(J), S } };
   const forme = (g, niv, tete, poils = 0) => { let o = tete ? greffe(lire(g[niv]), lire(tete)) : lire(g[niv]); const nb = o.I.length; if (poils) o = cheveux(o, poils); const { V, N, Uv, M, B, W, I } = o, q = new T.InstancedBufferGeometry();
     q.setAttribute('position', new T.BufferAttribute(Float32Array.from(V, x => x / 1e4), 3)); q.setAttribute('normal', new T.BufferAttribute(N, 3, true)); q.setAttribute('uv', new T.BufferAttribute(Uv, 2, true)); q.setAttribute('aM', new T.BufferAttribute(M, 2)); q.userData.nb = nb; q.setAttribute('aS', new T.BufferAttribute(o.S || new Float32Array(o.v), 1)); q.setAttribute('aO', new T.BufferAttribute(B, 4)); q.setAttribute('aW', new T.BufferAttribute(W, 4, true)); q.setIndex(new T.BufferAttribute(I, 1)); q.instanceCount = 0; return q };
-  return { gens, os, forme, tetes: d.tetes, NI, duree: c => gestes[clip[c]].T, rangs: d.rangs, lum: d.gens.map(g => g.lum) };
+  // niveau intermédiaire : les mêmes points que le modèle fin, trois fois moins de triangles, de vraies mains
+  const NM = d.gens.length + d.tetes.length, nMoy = new Uint32Array(moy, 0, NM), alleger = (j, fin) => { let o = NM * 4; for (let i = 0; i < j; i++) o += nMoy[i] * 2; const q = new T.InstancedBufferGeometry(); for (const k of ['position', 'normal', 'uv', 'aM', 'aS', 'aO', 'aW']) q.setAttribute(k, fin.getAttribute(k)); q.setIndex(new T.BufferAttribute(new Uint16Array(moy.slice(o, o + nMoy[j] * 2)), 1)); q.userData.nb = nMoy[j]; q.instanceCount = 0; return q };
+  return { gens, os, forme, alleger, tetes: d.tetes, NI, duree: c => gestes[clip[c]].T, rangs: d.rangs, lum: d.gens.map(g => g.lum) };
 }
 
 // lecture du squelette : geste n (numéro), temps en tours de boucle
