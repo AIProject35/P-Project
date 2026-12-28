@@ -10,7 +10,8 @@ export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lisse = t
 export const mobile = matchMedia('(max-width: 760px), (max-aspect-ratio: 9/10)').matches, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // uniformes partagés par toutes les matières
-export const U = { uT: { value: 0 }, uJour: { value: 1 }, uB: { value: new Float32Array(48).fill(1) }, uJoie: { value: 0 }, uOeil: { value: new T.Vector3() }, uCentre: { value: new T.Vector3(0, 0, 1e5) }, uRayon: { value: 0 }, uForme: { value: new T.Vector3(1, 1, 1) }, uBord: { value: 0 }, uSouffle: { value: 0 }, uAttend: { value: 0 }, uRouge: { value: 0 }, uOuv: { value: 0 }, uScn: { value: 0 }, uBal: { value: new T.Vector3() }, uCle: { value: new T.Vector3(-46, -30, 38) }, uOmb: { value: null }, uOmbM: { value: new T.Matrix4() }, uOmbK: { value: 0 }, uOmbL: { value: new T.Vector2(.02, 140) } };
+export const U = { uT: { value: 0 }, uJour: { value: 1 }, uB: { value: new Float32Array(48).fill(1) }, uJoie: { value: 0 }, uOeil: { value: new T.Vector3() }, uCentre: { value: new T.Vector3(0, 0, 1e5) }, uRayon: { value: 0 }, uForme: { value: new T.Vector3(1, 1, 1) }, uBord: { value: 0 }, uSouffle: { value: 0 }, uAttend: { value: 0 }, uCou: { value: new T.Vector4(0, 0, 0, 0) }, uRouge: { value: 0 }, uOuv: { value: 0 }, uScn: { value: 0 }, uBal: { value: new T.Vector3() }, uCle: { value: new T.Vector3(-46, -30, 38) }, uOmb: { value: null }, uOmbM: { value: new T.Matrix4() }, uOmbK: { value: 0 }, uOmbL: { value: new T.Vector2(.02, 140) } };
+U.uChx = U.uScn; /* la même valeur, sous un autre nom pour les sommets */
 
 // heure bleue : la braise du couchant vient de l'ouest ; le projecteur principal (uCle) est choisi à contre-jour du spectateur
 const SOIR = /* glsl */`

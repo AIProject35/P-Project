@@ -13,6 +13,7 @@ export function couloir(tex) {
   for (const s of [1, -1]) quad([F, s * L, BAS - .1], [BOUT, s * L, BAS - .1], [BOUT, s * L, SOL + HP + .1], [F, s * L, SOL + HP + .1], [0, -s, 0], s > 0 ? 0 : 1);
   quad([F, L, BAS], [X0, L, BAS], [X0, -L, BAS], [F, -L, BAS], [0, 0, 1], 2);
   for (let i = 0; i < N; i++) { const x = X0 + i * PM, z = BAS + (i + 1) * HM, x1 = i === N - 1 ? BOUT : x + PM; quad([x, L, z - HM], [x, L, z], [x, -L, z], [x, -L, z - HM], [-1, 0, 0], 3); quad([x, L, z], [x1, L, z], [x1, -L, z], [x, -L, z], [0, 0, 1], 2); quad([x - .004, L, z - .035], [x - .004, L, z], [x - .004, -L, z], [x - .004, -L, z - .035], [-1, 0, 0], 7) }
+  { /* le seuil : deux petites marches jusqu'à ta rangée ; elles cachent le dessous des gradins tant qu'on est plus bas */ for (const [x, x1, z] of [[BOUT - .30, BOUT + .04, SOL + .18], [BOUT + .04, BOUT + .42, SOL + .37]]) { quad([x, L, z - .19], [x, L, z], [x, -L, z], [x, -L, z - .19], [-1, 0, 0], 3); quad([x, L, z], [x1, L, z], [x1, -L, z], [x, -L, z], [0, 0, 1], 2); quad([x - .004, L, z - .035], [x - .004, L, z], [x - .004, -L, z], [x - .004, -L, z - .035], [-1, 0, 0], 7) } }
   /* le plafond suit la pente, puis s'arrête net : c'est là que tout s'ouvre */
   const xc = X0 - .8; quad([F, L, BAS + HP], [xc, L, BAS + HP], [xc, -L, BAS + HP], [F, -L, BAS + HP], [0, 0, -1], 4); quad([xc, L, BAS + HP], [BOUT, L, SOL + HP], [BOUT, -L, SOL + HP], [xc, -L, BAS + HP], [.35, 0, -.94], 4);
   const pente = x => x < X0 ? BAS : Math.min(SOL, BAS + (x - X0) / PM * HM);
