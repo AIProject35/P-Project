@@ -26,6 +26,7 @@
 <main>
 <div id="piste">
   <div id="scene" data-e="0">
+    <picture id="affiche" aria-hidden="true"><source media="(min-aspect-ratio: 9/10)" srcset="assets/ouverture-large.webp"><img src="assets/ouverture.webp" alt="" fetchpriority="high"></picture>
     <canvas id="monde" tabindex="0" aria-label="Stade en 3D. Flèches pour changer de tribune ou de siège, Entrée pour continuer."></canvas>
     <div id="voile" aria-hidden="true"></div>
     <p id="etiquette" aria-hidden="true"></p>
@@ -47,6 +48,7 @@
       <h2 hidden>But !</h2>
     </section>
 
+    <button id="suite" class="verre capsule" type="button" inert>Passer</button>
     <button id="talon" type="button" aria-label="Déchirer le talon du billet" hidden></button>
 
     <section id="feuille" class="verre" aria-label="Ton billet">
@@ -69,7 +71,7 @@
         <div class="volet" id="v2">
           <div class="titre">
             <button class="rond" data-voisin="-1" aria-label="Bloc précédent"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
-            <div><h2>Touche ton siège</h2><p class="ou" data-t="aide" aria-live="polite"></p></div>
+            <div><h2 data-t="touche">Touche ton siège</h2><p class="ou" data-t="aide" aria-live="polite"></p></div>
             <button class="rond" data-voisin="1" aria-label="Bloc suivant"><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
           </div>
           <button class="btn" data-aller="3" data-besoin>M’asseoir ici</button>
@@ -102,7 +104,14 @@
   <ul class="liste">
     <li><b>Tout est inventé</b>Le stade, les équipes, le match, les prix et les places libres. Rien n’est vendu.</li>
     <li><b>Les distances sont vraies</b>Elles sont calculées siège par siège dans le stade en 3D.</li>
-    <li><b>Merci à</b>Personnages : Microsoft Rocketbox, © 2020 Microsoft, <a href="licences.txt">licence MIT</a>. Voiture : Car Concept, Eric Chadwick et Darmstadt Graphics Group, CC-BY 4.0, simplifiée. Ciel, arbres et matières : Poly Haven et ambientCG, CC0. Cartes de la Terre : Solar System Scope, CC-BY 4.0, d’après la NASA. Sons courts : earshot, Leon Lin, MIT. Moteur : three.js, MIT. Polices : Archivo et Inter, OFL.</li>
+    <li class="merci"><b>Merci à</b>
+      <dl><dt>Personnages</dt><dd>Microsoft Rocketbox, © 2020 Microsoft, <a href="licences.txt">licence MIT</a></dd>
+      <dt>Voiture</dt><dd>Car Concept, Eric Chadwick et Darmstadt Graphics Group, CC-BY 4.0, simplifiée</dd>
+      <dt>Ciel, arbres, matières</dt><dd>Poly Haven et ambientCG, CC0</dd>
+      <dt>Terre</dt><dd>Solar System Scope, CC-BY 4.0, d’après la NASA</dd>
+      <dt>Sons courts</dt><dd>earshot, Leon Lin, MIT</dd>
+      <dt>Moteur</dt><dd>three.js, MIT</dd>
+      <dt>Polices</dt><dd>Archivo et Inter, OFL</dd></dl></li>
   </ul>
   <p class="signature"><a href="https://lamaisonvitrine.fr" target="_blank" rel="noopener">Un site par <b>lamaisonvitrine.fr</b></a></p>
 </dialog>

@@ -59,28 +59,51 @@ Notes d'un juge qui n'a pas travaillé sur le site, à partir des images seuleme
 | 18 | Le son | 0 | fait | Vent, foule, tambour, sifflet, clameur. À écouter par le client |
 | | **Note générale** | **5,3** | **7,5** | |
 
-## Notes, tours 3 à 9 (un juge neuf à chaque tour, sur les images seulement, sans connaître les notes d’avant)
+## Notes, tours 3 à 15 (un juge neuf à chaque tour, sur les images seulement, sans connaître les notes d’avant)
 
 En gras : 8,5 atteint.
 
-| Catégorie | Tour 3 | Tour 4 | Tour 5 | Tour 6 | Tour 7 | Tour 8 | Tour 9 |
-|---|---|---|---|---|---|---|---|
-| Ouverture | **8,75** | **8,5** | **8,5** | **8,5** | **8,75** | **8,75** | **8,75** |
-| Chute et nuages | 7,25 | 7,25 | 8 | 8 | 7,75 | 8,25 | 8,25 |
-| Stade vu d’en haut | 8 | 8,25 | 8,25 | 8 | **8,5** | **8,5** | 8,25 |
-| Public | 7,5 | 7,25 | 7,25 | 7,5 | 7,75 | 8 | 8 |
-| Joueurs et match | 7,25 | 7,25 | 7 | 7,5 | 7,75 | 8 | 8 |
-| Matières et relief | 7,5 | 7,25 | 7,5 | 7,75 | 8 | 8,25 | 8 |
-| Lumière et couleurs | **8,5** | **8,5** | 8,25 | **8,5** | **8,5** | **8,75** | **8,5** |
-| Ombres et creux | 7,75 | 7,25 | 7,25 | 7,75 | 8,25 | 8 | 8 |
-| Reflets, brume, halo, flou | **8,5** | 8,25 | 8,25 | **8,75** | **8,5** | **8,5** | **8,5** |
-| Ville, esplanade, voitures | 8 | 8 | 7,75 | 7,75 | 7,75 | 8,25 | 8,25 |
-| Émotion du but | 8,25 | **8,5** | 8 | 8,25 | **8,5** | **8,75** | **8,75** |
-| Interface | **8,75** | **8,75** | **8,75** | **8,5** | **8,75** | **8,75** | **8,75** |
-| Typographie et placement | 8,25 | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** |
-| Billet | 8,25 | 8,25 | **8,5** | 8 | **8,5** | **8,5** | 8 |
-| Clarté du parcours | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** |
-| **Note générale** | 8 | 8 | 8 | 8 | 8,25 | **8,5** | 8,25 |
+| Catégorie | Tour 3 | Tour 4 | Tour 5 | Tour 6 | Tour 7 | Tour 8 | Tour 9 | Tour 10 | Tour 11 | Tour 12 | Tour 13 | Tour 14 | Tour 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Ouverture | **8,75** | **8,5** | **8,5** | **8,5** | **8,75** | **8,75** | **8,75** | **9** | **9** | **9** | **9** | **8,75** | **9** |
+| Chute et nuages | 7,25 | 7,25 | 8 | 8 | 7,75 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | **8,5** | 8,25 | 8,25 |
+| Stade vu d’en haut | 8 | 8,25 | 8,25 | 8 | **8,5** | **8,5** | 8,25 | 8,25 | **8,75** | **8,5** | **8,75** | **8,5** | **8,75** |
+| Public | 7,5 | 7,25 | 7,25 | 7,5 | 7,75 | 8 | 8 | 8 | 8 | 8 | 8,25 | 8 | 8 |
+| Joueurs et match | 7,25 | 7,25 | 7 | 7,5 | 7,75 | 8 | 8 | 8 | 8 | 8,25 | 8,25 | 8 | 8 |
+| Matières et relief | 7,5 | 7,25 | 7,5 | 7,75 | 8 | 8,25 | 8 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 |
+| Lumière et couleurs | **8,5** | **8,5** | 8,25 | **8,5** | **8,5** | **8,75** | **8,5** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** |
+| Ombres et creux | 7,75 | 7,25 | 7,25 | 7,75 | 8,25 | 8 | 8 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 |
+| Reflets, brume, halo, flou | **8,5** | 8,25 | 8,25 | **8,75** | **8,5** | **8,5** | **8,5** | **8,75** | **8,5** | **8,5** | **8,75** | **8,75** | **8,5** |
+| Ville, esplanade, voitures | 8 | 8 | 7,75 | 7,75 | 7,75 | 8,25 | 8,25 | 8,25 | 8,25 | **8,75** | 8,25 | 8,25 | **8,5** |
+| Émotion du but | 8,25 | **8,5** | 8 | 8,25 | **8,5** | **8,75** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **8,75** |
+| Interface | **8,75** | **8,75** | **8,75** | **8,5** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **9** | **8,75** | **8,75** | **9** |
+| Typographie et placement | 8,25 | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,75** | **8,5** | **8,75** | **8,5** | **8,5** | **8,75** |
+| Billet | 8,25 | 8,25 | **8,5** | 8 | **8,5** | **8,5** | 8 | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **8,75** |
+| Clarté du parcours | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **9** | **9** |
+| **Note générale** | 8 | 8 | 8 | 8 | 8,25 | **8,5** | 8,25 | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** |
+
+## La vraie vidéo de l’iPhone du client (28 décembre) : 6,5 / 10
+
+Un juge neuf a noté la capture d’écran du client (110 s), image par image. **C’est la note qui compte le plus : elle dit ce que le client a vécu, pas ce que montre mon ordinateur.**
+
+| Ouverture | Chute | Stade | Public | Joueurs | Matières | Lumière | Ombres | Reflets, halo | Ville | But | Interface | Typo | Billet | Clarté | **Netteté** | **Rythme** | **Générale** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 7,75 | 6 | 7,25 | 6,75 | 6,75 | 6,75 | 7 | 7 | 5,75 | 5,25 | 6,75 | 8,25 | 7,5 | 7,75 | 7 | **5,5** | **4,75** | **6,5** |
+
+Ce que je n’avais jamais vu ici, et ce qui a été fait :
+
+| Défaut vu sur le téléphone | Cause trouvée | Correction |
+|---|---|---|
+| Tout est flou | Le réglage automatique descendait à 62 % au premier à-coup de chargement et ne pouvait plus jamais remonter à 60 images par seconde | Nouveau réglage : départ plus fin, plancher net, remontée automatique, à-coups ignorés, image piquée |
+| Du ciel au sol en une seconde | Chute de 4 s, dont 1,3 s des nuages au bassin | Environ 14 s, cadencées tableau par tableau, bouton « Passer » |
+| Avenue brûlée, taches blanches à point noir | Calculs invalides propres aux puces Apple (puissance ou racine d’un nombre à peine négatif), étalés par le halo | Tous les calculs protégés, halo nettoyé à l’entrée |
+| Le but jamais vu | « Prendre » sautait le but | Le but se joue en entier, serré sur le tir, puis le billet arrive seul |
+| Écran vide au milieu du parcours | L’image était effacée au changement de finesse | Changement fait juste avant de dessiner |
+| Écran bleu vide pendant 3 s à l’ouverture | Rien avant la fin du chargement | La Terre s’affiche tout de suite, le bouton attend le stade |
+| « 1822 » sur le billet | Rang et siège collés | Trois cases séparées par un filet doré, petits textes agrandis |
+| Bloc 224 brûlé, gradins noirs | Blocs numérotés après la construction du béton | Numérotés avant |
+
+À rejuger sur une nouvelle capture du téléphone, jamais seulement ici.
 
 ## Tout ce que je peux améliorer
 
