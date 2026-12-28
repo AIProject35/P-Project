@@ -80,7 +80,29 @@ Ce que je n’avais jamais vu ici, et ce qui a été fait :
 | « 1822 » sur le billet | Rang et siège collés | Trois cases séparées par un filet doré, petits textes agrandis |
 | Bloc 224 brûlé, gradins noirs | Blocs numérotés après la construction du béton | Numérotés avant |
 
-À rejuger sur une nouvelle capture du téléphone, jamais seulement ici.
+## Deuxième vidéo de l’iPhone du client (28 décembre, 147 s) : 7,5 / 10
+
+Mesuré dans la vidéo : 56 à 60 images par seconde pendant toute la chute et le but. L’image est nette. Rien n’a planté.
+
+| Ouverture | Chute | Stade | Public | Joueurs | Matières | Lumière | Ombres | Reflets, halo | Ville | But | Interface | Typo | Billet | Clarté | Netteté | Rythme | **Générale** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 8 | 7,75 | 8 | 6,75 | 6,75 | 7,25 | 8,25 | 7,25 | 7 | 7,75 | 7,5 | 8,5 | 7,25 | 7,25 | 8,5 | 7 | 7,25 | **7,5** |
+
+Le client a ajouté : « la descente du ciel au stade n’est pas propre et va trop vite, comment les nuages s’écartent ».
+
+| Défaut vu | Cause trouvée | Correction |
+|---|---|---|
+| Descente trop rapide, nuages pas propres | 0,4 s entre 59 et 6 km, un nuage plat et flou collé à l’écran, puis un trou qui s’ouvrait | 22 s au lieu de 16. La Terre se fond dans la mer de nuages, horizon sur horizon. On plonge dans une vraie vapeur, la ville apparaît entière |
+| 12 s figées au début | Les effets graphiques se préparaient tous d’un coup | Le bouton se remplit avec le vrai téléchargement, le soleil se lève, la préparation ne bloque plus la page |
+| S’asseoir : un balayage confus de 0,8 s | La caméra passait à travers les gens | On monte un escalier dans l’ombre, sous le panneau de son bloc, et la pelouse se découvre |
+| Penalty trop rapide, tireur hors de l’image | Cadre fixe, ballon dans le but en 0,7 s | Téléobjectif sur le tireur, course d’élan, ballon au ralenti |
+| Bras raides en diagonale dans le public | Gestes d’acteurs mal adaptés à des gens assis | Coudes pliés, poings fermés, gestes reposés |
+| Lettres larges et chiffres coupés sur le billet | Safari ignore la largeur variable de la police dans les images dessinées | Trois polices à largeur fixe, billet redessiné |
+| Tribune d’en face en points rouges et blancs | Une couleur au hasard par personne, trop de téléphones allumés | Couleurs par groupes, creux sombre entre les rangs, trois fois moins de téléphones |
+| Stade absent du bassin | Seul le haut gris de la façade se reflétait | La lumière s’étire dans l’eau en colonnes |
+
+À confirmer sur le vrai téléphone.
+
 
 ## Notes, tours 3 à 24 (un juge neuf à chaque tour, sur les images seulement, sans connaître les notes d’avant)
 

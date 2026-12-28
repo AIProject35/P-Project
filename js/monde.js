@@ -10,7 +10,7 @@ export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lisse = t
 export const mobile = matchMedia('(max-width: 760px), (max-aspect-ratio: 9/10)').matches, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // uniformes partagés par toutes les matières
-export const U = { uT: { value: 0 }, uJour: { value: 1 }, uB: { value: new Float32Array(48).fill(1) }, uJoie: { value: 0 }, uOeil: { value: new T.Vector3() }, uCentre: { value: new T.Vector3(0, 0, 1e5) }, uRayon: { value: 0 }, uRouge: { value: 0 }, uOuv: { value: 0 }, uScn: { value: 0 }, uBal: { value: new T.Vector3() }, uCle: { value: new T.Vector3(-46, -30, 38) }, uOmb: { value: null }, uOmbM: { value: new T.Matrix4() }, uOmbK: { value: 0 }, uOmbL: { value: new T.Vector2(.02, 140) } };
+export const U = { uT: { value: 0 }, uJour: { value: 1 }, uB: { value: new Float32Array(48).fill(1) }, uJoie: { value: 0 }, uOeil: { value: new T.Vector3() }, uCentre: { value: new T.Vector3(0, 0, 1e5) }, uRayon: { value: 0 }, uForme: { value: new T.Vector3(1, 1, 1) }, uBord: { value: 0 }, uRouge: { value: 0 }, uOuv: { value: 0 }, uScn: { value: 0 }, uBal: { value: new T.Vector3() }, uCle: { value: new T.Vector3(-46, -30, 38) }, uOmb: { value: null }, uOmbM: { value: new T.Matrix4() }, uOmbK: { value: 0 }, uOmbL: { value: new T.Vector2(.02, 140) } };
 
 // heure bleue : la braise du couchant vient de l'ouest ; le projecteur principal (uCle) est choisi à contre-jour du spectateur
 const SOIR = /* glsl */`
@@ -54,7 +54,7 @@ export const BRUME = SOIR + /* glsl */`uniform vec3 uOeil;
 vec3 horizon(vec3 d) { float s = max(dot(normalize(d.xy + 1e-5), normalize(SOIR.xy)) * .5 + .5, 0.); s *= s; return mix(vec3(.034, .050, .105), vec3(.36, .185, .215), s * s * .85); }
 /* la couleur du sol perdu au loin, k = distance ; la lueur du couchant y avale l'horizon */
 vec3 lointain(vec3 v, float b, float k) { float s = max(dot(normalize(v.xy + 1e-5), normalize(SOIR.xy)) * .5 + .5, 0.); s *= s; return mix(horizon(v) * mix(vec3(.46, .52, .66), vec3(.94), exp(-max(b, 0.) * 24.) * k), vec3(.030, .046, .108), smoothstep(.0, .22, b)) + mix(vec3(.030, .036, .075), mix(vec3(1.08, .40, .125), vec3(.82, .27, .33), smoothstep(120., 420., uOeil.z)), s * s) * exp(-max(b, 0.) * 25.) * k; }
-vec3 brume(vec3 c, vec3 p) { float d = distance(p, uOeil); float vap = smoothstep(1020., 1350., uOeil.z) * smoothstep(2150., 1800., uOeil.z); vec3 h = lointain(p - uOeil, max((uOeil.z - p.z) / d - min(uOeil.z / 25000., .035), 0.), smoothstep(900., 5600., d)); /* ville bleu nuit au fond du puits ; au loin elle se dissout dans le rose du nuage */ h = mix(h, mix(vec3(.018, .028, .082), vec3(.110, .100, .272) * mix(1., .52, smoothstep(1560., 1760., uOeil.z)), smoothstep(2350., 4000., d)), .94 * vap); return mix(c, h, (1. - exp(-pow(d / mix(mix(4300., 2550., smoothstep(260., 520., uOeil.z)), 2550., vap), 1.4))) * .96 * exp(-max(p.z, 0.) / 900.)); }`;
+vec3 brume(vec3 c, vec3 p) { float d = distance(p, uOeil); float vap = smoothstep(1020., 1350., uOeil.z) * smoothstep(2150., 1800., uOeil.z); vec3 h = lointain(p - uOeil, max((uOeil.z - p.z) / d - min(uOeil.z / 25000., .035), 0.), smoothstep(900., 5600., d)); /* ville bleu nuit au fond du puits ; au loin elle se dissout dans le rose du nuage */ h = mix(h, mix(vec3(.018, .028, .082), vec3(.110, .100, .272) * mix(1., .52, smoothstep(1560., 1760., uOeil.z)), smoothstep(2350., 4000., d)), .94 * vap * smoothstep(8200., 3600., d)); return mix(c, h, (1. - exp(-pow(d / mix(mix(4300., 2550., smoothstep(260., 520., uOeil.z)), 2550., vap), 1.4))) * .96 * exp(-max(p.z, 0.) / 900.)); }`;
 
 /* Sur les puces Apple, une puissance ou une racine d'un nombre à peine négatif, ou un vecteur nul qu'on normalise, donne un pixel invalide que le halo change en grosse tache blanche.
    Un bord de triangle suffit (le lissage lit un peu au-delà). Tous les calculs passent donc par ces versions sûres. */
@@ -142,6 +142,6 @@ export function creerRendu(canvas) {
     F.t.value = base.texture; F.b.value = B[0].monte.texture; passe(fin, null);
   }
   r.setClearColor(0, 1); /* tous les effets sont préparés en parallèle, sans figer la page */
-  async function preparer(autres) { const so2 = new T.Scene(), g = new T.PlaneGeometry(2, 2); for (const m of [bas, haut, creuser, lisser, reduire, fondre, poser]) so2.add(new T.Mesh(g, m)); r.setRenderTarget(tv); await Promise.all([[scene, cam], [so2, co], ...autres].map(([s, c]) => r.compileAsync(s, c))); r.setRenderTarget(null); g.dispose() }
+  async function preparer(autres) { const so2 = new T.Scene(), g = new T.PlaneGeometry(2, 2); for (const m of [bas, haut, creuser, lisser, reduire, fondre, poser]) so2.add(new T.Mesh(g, m)); r.setRenderTarget(tv); await Promise.all([[scene, cam], [so2, co], ...autres].map(([s, c]) => r.extensions.has('KHR_parallel_shader_compile') ? r.compileAsync(s, c) : r.compile(s, c))); r.setRenderTarget(null); g.dispose() }
   return { r, preparer, scene, cam, scene2, fondSc, cam2, camTV, tv, direct, photo, ombrer, refleter, F, taille, rendre, get q() { return q } };
 }
