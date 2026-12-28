@@ -59,29 +59,6 @@ Notes d'un juge qui n'a pas travaillé sur le site, à partir des images seuleme
 | 18 | Le son | 0 | fait | Vent, foule, tambour, sifflet, clameur. À écouter par le client |
 | | **Note générale** | **5,3** | **7,5** | |
 
-## Notes, tours 3 à 15 (un juge neuf à chaque tour, sur les images seulement, sans connaître les notes d’avant)
-
-En gras : 8,5 atteint.
-
-| Catégorie | Tour 3 | Tour 4 | Tour 5 | Tour 6 | Tour 7 | Tour 8 | Tour 9 | Tour 10 | Tour 11 | Tour 12 | Tour 13 | Tour 14 | Tour 15 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Ouverture | **8,75** | **8,5** | **8,5** | **8,5** | **8,75** | **8,75** | **8,75** | **9** | **9** | **9** | **9** | **8,75** | **9** |
-| Chute et nuages | 7,25 | 7,25 | 8 | 8 | 7,75 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | **8,5** | 8,25 | 8,25 |
-| Stade vu d’en haut | 8 | 8,25 | 8,25 | 8 | **8,5** | **8,5** | 8,25 | 8,25 | **8,75** | **8,5** | **8,75** | **8,5** | **8,75** |
-| Public | 7,5 | 7,25 | 7,25 | 7,5 | 7,75 | 8 | 8 | 8 | 8 | 8 | 8,25 | 8 | 8 |
-| Joueurs et match | 7,25 | 7,25 | 7 | 7,5 | 7,75 | 8 | 8 | 8 | 8 | 8,25 | 8,25 | 8 | 8 |
-| Matières et relief | 7,5 | 7,25 | 7,5 | 7,75 | 8 | 8,25 | 8 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 |
-| Lumière et couleurs | **8,5** | **8,5** | 8,25 | **8,5** | **8,5** | **8,75** | **8,5** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** |
-| Ombres et creux | 7,75 | 7,25 | 7,25 | 7,75 | 8,25 | 8 | 8 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 |
-| Reflets, brume, halo, flou | **8,5** | 8,25 | 8,25 | **8,75** | **8,5** | **8,5** | **8,5** | **8,75** | **8,5** | **8,5** | **8,75** | **8,75** | **8,5** |
-| Ville, esplanade, voitures | 8 | 8 | 7,75 | 7,75 | 7,75 | 8,25 | 8,25 | 8,25 | 8,25 | **8,75** | 8,25 | 8,25 | **8,5** |
-| Émotion du but | 8,25 | **8,5** | 8 | 8,25 | **8,5** | **8,75** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **8,75** |
-| Interface | **8,75** | **8,75** | **8,75** | **8,5** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **9** | **8,75** | **8,75** | **9** |
-| Typographie et placement | 8,25 | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,75** | **8,5** | **8,75** | **8,5** | **8,5** | **8,75** |
-| Billet | 8,25 | 8,25 | **8,5** | 8 | **8,5** | **8,5** | 8 | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **8,75** |
-| Clarté du parcours | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **9** | **9** |
-| **Note générale** | 8 | 8 | 8 | 8 | 8,25 | **8,5** | 8,25 | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** |
-
 ## La vraie vidéo de l’iPhone du client (28 décembre) : 6,5 / 10
 
 Un juge neuf a noté la capture d’écran du client (110 s), image par image. **C’est la note qui compte le plus : elle dit ce que le client a vécu, pas ce que montre mon ordinateur.**
@@ -105,48 +82,82 @@ Ce que je n’avais jamais vu ici, et ce qui a été fait :
 
 À rejuger sur une nouvelle capture du téléphone, jamais seulement ici.
 
+## Notes, tours 3 à 22 (un juge neuf à chaque tour, sur les images seulement, sans connaître les notes d’avant)
+
+En gras : 8,5 atteint.
+
+| Catégorie | Tour 3 | Tour 4 | Tour 5 | Tour 6 | Tour 7 | Tour 8 | Tour 9 | Tour 10 | Tour 11 | Tour 12 | Tour 13 | Tour 14 | Tour 15 | Tour 16 | Tour 17 | Tour 18 | Tour 19 | Tour 20 | Tour 21 | Tour 22 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Ouverture | **8,75** | **8,5** | **8,5** | **8,5** | **8,75** | **8,75** | **8,75** | **9** | **9** | **9** | **9** | **8,75** | **9** | **9** | **9** | **8,75** | **8,75** | **9** | **9** | **8,75** |
+| Chute et nuages | 7,25 | 7,25 | 8 | 8 | 7,75 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | **8,5** | 8,25 | 8,25 | 8,25 | **8,5** | **8,5** | **8,5** | **8,5** | 8,25 | 8,25 |
+| Stade vu d’en haut | 8 | 8,25 | 8,25 | 8 | **8,5** | **8,5** | 8,25 | 8,25 | **8,75** | **8,5** | **8,75** | **8,5** | **8,75** | **9** | **8,5** | **8,5** | **8,75** | **8,5** | 8,25 | **8,5** |
+| Public | 7,5 | 7,25 | 7,25 | 7,5 | 7,75 | 8 | 8 | 8 | 8 | 8 | 8,25 | 8 | 8 | 8,25 | 8 | 8 | 8 | 8,25 | 8 | 8,25 |
+| Joueurs et match | 7,25 | 7,25 | 7 | 7,5 | 7,75 | 8 | 8 | 8 | 8 | 8,25 | 8,25 | 8 | 8 | 8,25 | 8 | 8 | 8 | 8 | 8 | 8,25 |
+| Matières et relief | 7,5 | 7,25 | 7,5 | 7,75 | 8 | 8,25 | 8 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | **8,5** | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 |
+| Lumière et couleurs | **8,5** | **8,5** | 8,25 | **8,5** | **8,5** | **8,75** | **8,5** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **9** |
+| Ombres et creux | 7,75 | 7,25 | 7,25 | 7,75 | 8,25 | 8 | 8 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8,25 | 8 | **8,5** |
+| Reflets, brume, halo, flou | **8,5** | 8,25 | 8,25 | **8,75** | **8,5** | **8,5** | **8,5** | **8,75** | **8,5** | **8,5** | **8,75** | **8,75** | **8,5** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,5** | **8,75** |
+| Ville, esplanade, voitures | 8 | 8 | 7,75 | 7,75 | 7,75 | 8,25 | 8,25 | 8,25 | 8,25 | **8,75** | 8,25 | 8,25 | **8,5** | **8,75** | **8,5** | 8,25 | **8,5** | **8,5** | 8,25 | 8,25 |
+| Émotion du but | 8,25 | **8,5** | 8 | 8,25 | **8,5** | **8,75** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,5** | **9** |
+| Interface | **8,75** | **8,75** | **8,75** | **8,5** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **9** | **8,75** | **8,75** | **9** | **9** | **9** | **8,75** | **8,75** | **8,75** | **8,75** | **9** |
+| Typographie et placement | 8,25 | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,75** | **8,5** | **8,75** | **8,5** | **8,5** | **8,75** | **8,5** | **8,5** | **8,75** | **8,5** | **8,5** | 8,25 | **8,75** |
+| Billet | 8,25 | 8,25 | **8,5** | 8 | **8,5** | **8,5** | 8 | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **8,75** | **9,25** | **8,75** | **8,75** | **9** | **8,75** | **8,75** | **9** |
+| Clarté du parcours | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **8,75** | **9** | **8,75** | **9** | **9** | **9** | **8,75** | **8,5** | **9** | **9** | **8,75** | **9** |
+| **Note générale** | 8 | 8 | 8 | 8 | 8,25 | **8,5** | 8,25 | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** | **8,5** |
+
+## Tours 16 à 23 : ce qui a changé
+
+- **Public** : vraie position assise (cuisses à plat, pieds sous le siège), 17 façons de s’asseoir, visages sans orbites noires, un pull très reconnaissable reste rare, bras levés jamais parallèles au but.
+- **Joueurs** : les perdants réagissent (tête basse, mains sur les hanches, accroupi, proteste), saut sur le dos du copain, joueur à genoux posé sur la pelouse, arbitre qui montre le rond central.
+- **Stade** : toit nacré en volume, couronne continue, bloc choisi rempli de rouge, escaliers lisses de loin, bandeau lumineux au pas constant.
+- **Chute** : gerbe d’étincelles quand on perce les nuages, bords rongés, traînées fondues aux deux bouts.
+- **Ville** : chaque réverbère brille vu du ciel, le fleuve reflète les quais, façades et toits gris clair au crépuscule.
+- **Défauts trouvés en cherchant qui dessine quel point de l’image** : une chaussure qui traversait le siège de devant, des photographes au flash trop haut, un numéro de maillot trop large pour sa case.
+
+Limite honnête : public, joueurs et matières tournent entre 8 et 8,25 depuis le tour 8 (une seule fois 8,5, pour les matières). Les personnages sont des modèles temps réel ; de tout près, l’œil voit encore la 3D. Les notes varient de 0,25 d’un juge à l’autre.
+
 ## Tout ce que je peux améliorer
 
 ### Ouverture et chute
-- [ ] La Terre de nuit vue de l'espace, le soleil qui se lève sur le bord, les étoiles
+- [x] La Terre de nuit vue de l'espace, le soleil qui se lève sur le bord, les étoiles
 - [ ] Une vraie chute : l'accélération, l'air qui brûle, les nuages qui giflent, puis le silence
-- [ ] Garder la ville lisible pendant la chute : flou de vitesse seulement sur les bords
+- [x] Garder la ville lisible pendant la chute : flou de vitesse seulement sur les bords
 - [ ] Finir au ras d'une avenue, au milieu des voitures, avant de monter par-dessus le toit
 ### Ville
-- [ ] De vraies voitures 3D qui roulent : phares, feux rouges, roues qui tournent, couleurs différentes
-- [ ] Des supporters qui marchent vers le stade avec leurs écharpes
-- [ ] Chaussée mouillée qui reflète les phares, lampadaires, trottoirs, passages piétons
-- [ ] De vrais arbres à la place des boules
+- [x] De vraies voitures 3D qui roulent : phares, feux rouges, roues qui tournent, couleurs différentes
+- [x] Des supporters qui marchent vers le stade avec leurs écharpes
+- [x] Chaussée mouillée qui reflète les phares, lampadaires, trottoirs, passages piétons
+- [x] De vrais arbres à la place des boules
 ### Stade
-- [ ] Façade blanche nacrée qui passe au rouge au but
-- [ ] Sièges en vraie forme, plastique qui brille, numéros
-- [ ] Béton avec grain, traces, usure, marches usées
-- [ ] Pelouse : brins, bandes de tonte, humidité, usure devant le but
-- [ ] Tunnel, bancs de touche, caméras, stadiers, photographes
+- [x] Façade blanche nacrée qui passe au rouge au but
+- [x] Sièges en vraie forme, plastique qui brille, numéros
+- [x] Béton avec grain, traces, usure, marches usées
+- [x] Pelouse : brins, bandes de tonte, humidité, usure devant le but
+- [x] Tunnel, bancs de touche, caméras, stadiers, photographes
 ### Lumière
-- [ ] Heure bleue : ciel profond, dernière braise orange à l'horizon
-- [ ] Projecteurs blancs francs, faisceaux visibles dans la brume
-- [ ] Ombres douces sous les gens et les joueurs
-- [ ] Noir dans les creux : entre les sièges, sous le balcon
+- [x] Heure bleue : ciel profond, dernière braise orange à l'horizon
+- [x] Projecteurs blancs francs, faisceaux visibles dans la brume
+- [x] Ombres douces sous les gens et les joueurs
+- [x] Noir dans les creux : entre les sièges, sous le balcon
 - [ ] Lumière à travers les drapeaux et les oreilles à contre-jour
-- [ ] Halo sur les lampes seulement, couleurs de cinéma, noirs profonds
+- [x] Halo sur les lampes seulement, couleurs de cinéma, noirs profonds
 ### Gens
-- [ ] Contour lumineux à contre-jour pour les têtes devant soi
-- [ ] Téléphones levés, drapeaux, tifo dans le virage Nord
+- [x] Contour lumineux à contre-jour pour les têtes devant soi
+- [x] Téléphones levés, drapeaux, tifo dans le virage Nord
 - [ ] Gestes désynchronisés, enfants, arbitre, stadiers
 ### Le but
-- [ ] Le tir au ralenti, le filet qui se tend
-- [ ] Tout le stade rouge, fumigènes, confettis, la caméra qui saute avec la foule
+- [x] Le tir au ralenti, le filet qui se tend
+- [x] Tout le stade rouge, fumigènes, confettis, la caméra qui saute avec la foule
 ### Interface
-- [ ] Contrôle à 320, 360, 390, 430, 768, 1024, 1280, 1920 px, et téléphone couché
+- [x] Contrôle à 320, 360, 390, 430, 768, 1024, 1280, 1920 px, et téléphone couché
 - [ ] Texte agrandi, contraste, clavier, lecteur d'écran
-- [ ] Animations à ressort partout, jamais de saut
+- [x] Animations à ressort partout, jamais de saut
 ### Billet
-- [ ] Un bel objet : papier épais, encre brillante, dorure à chaud, perforation propre
-- [ ] Il arrive comme une récompense, et on le détache soi-même
+- [x] Un bel objet : papier épais, encre brillante, dorure à chaud, perforation propre
+- [x] Il arrive comme une récompense, et on le détache soi-même
 ### Son
-- [ ] Vent de la chute, rumeur de la ville, stade, sifflet, frappe, clameur ; bouton Son
+- [x] Vent de la chute, rumeur de la ville, stade, sifflet, frappe, clameur ; bouton Son
 ### Technique
-- [ ] Fluidité : mesurer le travail par image, alléger sur téléphone
+- [x] Fluidité : mesurer le travail par image, alléger sur téléphone
 - [ ] Tester sur le vrai iPhone du client
 - [ ] En faire un skill quand tout est au-dessus de 8,5
